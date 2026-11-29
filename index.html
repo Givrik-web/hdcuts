@@ -253,6 +253,9 @@
   .rdv b{display:block;font-size:.9rem}
   .rdv small{display:block;color:var(--muted);font-size:.78rem}
   .my-rdv .sms-note{text-align:left;margin-top:6px}
+  .rdv .verify{display:flex;gap:8px;margin-top:8px}
+  .rdv .verify[hidden]{display:none}
+  .rdv .verify input{padding:9px 12px;font-size:.85rem;max-width:170px}
   .c-ok[hidden]{display:none}
   #confirm,#form,#my-rdv{scroll-margin-top:90px}
   .sms-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px}
@@ -916,14 +919,19 @@
     if (!mine.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = `<h4>✓ ${mine.length > 1 ? 'Tes rendez-vous confirmés' : 'Ton rendez-vous est confirmé'}</h4>` +
-      mine.map(r => `<div class="rdv"><div><b>${esc(r.service)} avec ${esc(r.barberName)}</b><small>${longDay(r.date)} à ${qcTime(r.time)} · #${esc(r.ref)}</small></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">Gérer</button></div>`).join('') +
+      mine.map(r => `<div class="rdv"><div><b>${esc(r.service)} avec ${esc(r.barberName)}</b><small>${longDay(r.date)} à ${qcTime(r.time)} · #${esc(r.ref)}</small><small>Au nom de ${esc(r.name)}</small><div class="verify" hidden><input inputmode="numeric" maxlength="4" placeholder="4 derniers chiffres"><button type="button" class="btn sm" data-ok="${esc(r.ref)}">OK</button></div></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">Gérer</button></div>`).join('') +
       `<p class="sms-note">Une question ? Écris ou appelle YaniQ au <span style="white-space:nowrap">${SALON.phone}</span>.</p>`;
   }
+  // Gérer : on demande les 4 derniers chiffres du cellulaire (appareil partagé, famille, etc.)
   el('my-rdv').onclick = e => {
-    const b = e.target.closest('[data-ref]'); if (!b) return;
-    const r = store.get('hd-mine', []).find(x => x.ref === b.dataset.ref);
-    if (r) { showConfirm(r, true); el('manage').hidden = false; }
+    const g = e.target.closest('[data-ref]');
+    if (g) { const v = g.closest('.rdv').querySelector('.verify'); v.hidden = !v.hidden; if (!v.hidden) v.querySelector('input').focus(); return; }
+    const ok = e.target.closest('[data-ok]'); if (!ok) return;
+    const r = store.get('hd-mine', []).find(x => x.ref === ok.dataset.ok), inp = ok.previousElementSibling;
+    if (r && inp.value.replace(/\D/g, '') === r.phone.replace(/\D/g, '').slice(-4)) { showConfirm(r, true); el('manage').hidden = false; }
+    else { inp.classList.add('err'); inp.value = ''; inp.placeholder = 'Numéro incorrect'; }
   };
+  el('my-rdv').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.verify input')) { e.preventDefault(); e.target.nextElementSibling.click(); } });
   renderMine();
 
   // Disponibilités des 14 prochains jours, en direct (attend que Firebase soit chargé)
