@@ -147,6 +147,8 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+
   /* Même configuration que sur index.html */
   const firebaseConfig = {
     apiKey: "A_REMPLACER",
@@ -250,7 +252,7 @@
         beep();
         const r = resas.find(x => x.id === added[added.length - 1]);
         const d = new Date(r.date + 'T00:00');
-        toast(`✂️ Nouveau RDV : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${r.time.replace(':', ' h ')}`);
+        toast(`✂️ Nouveau RDV : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${qcT(r.time)}`);
       }
       first = false;
     }, err => {
@@ -300,7 +302,7 @@
            <button class="act del" data-del="${r.id}">Annuler</button>`
         : `<button class="act" data-id="${r.id}" data-s="confirmee">↺ Rétablir</button>`;
       return `<article class="rdv ${r.status}${next && next.id === r.id ? ' next' : ''}${added.includes(r.id) ? ' new' : ''}">
-        <div class="time">${esc(r.time.replace(':', 'h'))}<small>→ ${end.replace(':', 'h')}</small></div>
+        <div class="time">${esc(qcT(r.time))}<small>→ ${qcT(end)}</small></div>
         <div class="who"><b>${esc(r.name)}${badge}</b>
           <span class="svc">${esc(r.service)} · ${Number(r.price)} $ · #${esc(r.ref)}</span><br>
           <a href="tel:${esc(r.phone)}">📞 ${esc(r.phone)}</a></div>
