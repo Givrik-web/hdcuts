@@ -215,6 +215,61 @@
   .confirm h3{font-size:2.3rem;margin:6px 0;font-style:italic}
   .confirm .ref{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:2rem;color:var(--red2);letter-spacing:.1em}
   .confirm p{color:var(--muted);margin:8px 0 20px}
+  .barber-grid{grid-template-columns:1fr 1fr}
+  .barber .next{color:#86efac;font-size:.72rem;display:block;margin-top:2px}
+  .barber .next.none{color:var(--muted)}
+  .slot-groups{display:grid;gap:12px;margin-top:12px;min-height:44px}
+  .slot-group h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .slot-group .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.85rem;color:var(--text);cursor:pointer}
+  .opt input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--red);padding:0}
+  .opt small{display:block;color:var(--muted);font-size:.75rem}
+  .summary{padding:14px 16px;border-radius:12px;border:1px dashed rgba(227,32,47,.45);font-size:.88rem;color:var(--text)}
+  .summary b{color:var(--red2)}
+  .waitlist{margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .waitlist .link{background:none;border:none;color:var(--red2);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+  .wl-box{margin-top:8px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:10px}
+  .wl-box p{color:var(--text)}
+  .c-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 16px}
+  .btn.sm{padding:10px 18px;font-size:.85rem}
+  .btn.danger{background:transparent;border:1px solid rgba(248,113,113,.5);color:#fca5a5;box-shadow:none}
+  .manage{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+  .manage p{margin:0 0 12px}
+  .followups{text-align:left;margin:18px auto 20px;max-width:420px}
+  .followups h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px;text-align:center}
+  .sms{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:.84rem;margin-bottom:6px;color:var(--text);line-height:1.45}
+  .sms-when{font-size:.7rem;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+  .c-ok{display:inline-flex;align-items:center;gap:6px;color:#86efac;background:rgba(134,239,172,.08);border:1px solid rgba(134,239,172,.3);padding:6px 14px;border-radius:50px;font-size:.82rem;margin:4px 0 2px}
+  .followups-wrap{max-width:420px;margin:4px auto 0;text-align:left}
+  .followups-wrap summary{cursor:pointer;color:var(--red2);font-size:.85rem;text-align:center;padding:8px 0;list-style:none;text-decoration:underline}
+  .followups-wrap summary::-webkit-details-marker{display:none}
+  .c-end{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+  .c-end .btn{min-width:220px}
+  .my-rdv{border:1px solid rgba(134,239,172,.3);background:rgba(134,239,172,.05);border-radius:14px;padding:12px 14px}
+  .my-rdv h4{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#86efac;margin:0 0 4px}
+  .rdv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .rdv:first-of-type{border-top:0}
+  .rdv>div{flex:1;min-width:0}
+  .rdv b{display:block;font-size:.9rem}
+  .rdv small{display:block;color:var(--muted);font-size:.78rem}
+  .my-rdv .sms-note{text-align:left;margin-top:6px}
+  .c-ok[hidden]{display:none}
+  #confirm,#form,#my-rdv{scroll-margin-top:90px}
+  .sms-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px}
+  /* Carte chargée au clic (Loi 25) */
+  .map-card{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+  .map-load{position:relative;display:block;width:100%;height:190px;border:none;padding:0;cursor:pointer;background:#0b1430;color:var(--text);font-family:inherit}
+  .map-load svg{position:absolute;inset:0;width:100%;height:100%}
+  .map-cta{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+  .map-cta b{background:var(--red);color:#fff;padding:6px 12px;border-radius:50px;font-size:.82rem}
+  .map-cta small{color:#b4b4bc;font-size:.72rem;text-shadow:0 1px 4px #000}
+  .map-card iframe{display:block;width:100%;height:240px;border:0}
+  .map-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;font-size:.82rem;color:var(--muted)}
+  /* Choix dans le chat */
+  .msg.bot .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .msg.bot .choices button{padding:7px 11px;border-radius:50px;border:1px solid rgba(227,32,47,.6);background:transparent;color:var(--red2);font:inherit;font-size:.78rem;cursor:pointer}
+  .msg.bot .choices button:hover{background:rgba(227,32,47,.12)}
+  .msg.bot .choices button:disabled{opacity:.4;cursor:default}
   @media (max-width:520px){
     .svc-grid,.row{grid-template-columns:1fr}
     .booking{padding:24px 18px}
@@ -381,15 +436,47 @@
           <li><div class="ic">📞</div><div><b>Téléphone</b><a href="tel:+14383080407">438 308-0407</a><span> · </span><a href="tel:+15812357611">581 235-7611</a></div></li>
           <li><div class="ic">🕒</div><div style="flex:1"><b>Horaires</b><div class="hours" id="hours"></div></div></li>
         </ul>
+        <div class="map-card" id="map-card">
+          <button type="button" class="map-load" id="map-load" aria-label="Afficher la carte de localisation">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="200" fill="#0b1430"/>
+              <g stroke="#17244a" stroke-width="10" fill="none">
+                <path d="M-10 60 L410 40"/><path d="M-10 150 L410 128"/><path d="M90 -10 L120 210"/><path d="M250 -10 L285 210"/>
+              </g>
+              <g stroke="#1c2b57" stroke-width="5" fill="none"><path d="M-10 105 L410 85"/><path d="M175 -10 L200 210"/><path d="M340 -10 L365 210"/></g>
+              <rect x="130" y="70" width="40" height="30" rx="4" fill="#13301f"/><rect x="300" y="140" width="34" height="40" rx="4" fill="#13301f"/>
+              <text x="228" y="82" fill="#55555e" font-size="11" font-family="Inter,sans-serif" transform="rotate(-2.7 228 82)">rue Sauvé Est</text>
+              <circle cx="190" cy="96" r="22" fill="rgba(227,32,47,.2)"/>
+              <path d="M190 72c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#e3202f"/>
+              <circle cx="190" cy="88" r="5.5" fill="#111"/>
+            </svg>
+            <span class="map-cta"><b>Afficher la carte</b><small>La carte Google se charge seulement si tu cliques.</small></span>
+          </button>
+          <div class="map-actions">
+            <a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=860+rue+Sauv%C3%A9+Est+Montr%C3%A9al+QC" target="_blank" rel="noopener">Itinéraire</a>
+            <span>860, rue Sauvé Est · Ahuntsic</span>
+          </div>
+        </div>
       </div>
       <form id="form" novalidate>
-        <div><span class="step"><b>1.</b> Choisis ton service</span><div class="svc-grid" id="svc-grid"></div></div>
-        <div><span class="step"><b>2.</b> Choisis le jour</span><div class="days" id="days"></div></div>
-        <div><span class="step"><b>3.</b> Choisis l'heure</span><div class="slots" id="slots"><span class="hint">Choisis d'abord un service.</span></div></div>
-        <div class="row">
-          <div><label>Nom</label><input id="r-name" placeholder="Ton nom" autocomplete="name" maxlength="60"></div>
-          <div><label>Téléphone</label><input id="r-phone" type="tel" inputmode="tel" placeholder="(000) 000-0000" autocomplete="tel"></div>
+        <div class="my-rdv" id="my-rdv" hidden></div>
+        <div><span class="step"><b>1.</b> Ton service</span><div class="svc-grid" id="svc-grid"></div></div>
+        <div class="barber-grid" id="barber-grid" hidden></div>
+        <div>
+          <span class="step"><b>2.</b> Le jour et l'heure</span>
+          <div class="days" id="days"></div>
+          <div class="slot-groups" id="slots"><span class="hint">Choisis d'abord ton service.</span></div>
+          <div class="waitlist" id="waitlist"></div>
         </div>
+        <div>
+          <span class="step"><b>3.</b> Tes coordonnées</span>
+          <div class="row">
+            <div><label for="r-name">Nom</label><input id="r-name" placeholder="Ton nom" autocomplete="name" maxlength="60"></div>
+            <div><label for="r-phone">Cellulaire</label><input id="r-phone" type="tel" inputmode="tel" placeholder="000 000-0000" autocomplete="tel"></div>
+          </div>
+          <label class="opt"><input type="checkbox" id="r-sms" checked><span>Envoyez-moi un rappel par texto la veille de mon rendez-vous. <small>Seulement pour ce rendez-vous. Réponds STOP pour arrêter.</small></span></label>
+        </div>
+        <div class="summary" id="summary" hidden></div>
         <button class="btn" type="submit" id="book-btn" style="width:100%">Confirmer la réservation</button>
 <p class="privacy-note" style="color:var(--muted);font-size:.78rem;text-align:center;margin-top:-4px">Vos coordonnées servent seulement à gérer votre rendez-vous. <a href="politique-confidentialite.html" style="color:inherit;text-decoration:underline">Politique de confidentialité</a></p>
         <div class="form-err" id="form-err"></div>
@@ -398,8 +485,25 @@
         <div class="big">✂️</div>
         <h3>C'est réservé !</h3>
         <div class="ref" id="c-ref"></div>
+        <div class="c-ok" id="c-ok">✓ Enregistrée dans l'agenda du salon</div>
         <p id="c-text"></p>
-        <button class="btn ghost" id="c-new" type="button">Faire une autre réservation</button>
+        <div class="c-actions">
+          <a class="btn" id="c-gcal" target="_blank" rel="noopener">Ajouter à mon calendrier</a>
+          <a class="btn ghost" id="c-ics" download="hdcuts.ics">Calendrier iPhone / Outlook</a>
+          <button class="btn ghost" id="c-manage" type="button">Annuler ou déplacer</button>
+        </div>
+        <div class="manage" id="manage" hidden>
+          <p>Tu ne peux plus venir ? Libère ta place : quelqu'un sur la liste d'attente pourra la prendre.</p>
+          <div class="c-actions">
+            <button class="btn ghost" id="c-move" type="button">Déplacer</button>
+            <button class="btn danger" id="c-cancel" type="button">Annuler le rendez-vous</button>
+          </div>
+        </div>
+        <details class="followups-wrap" id="followups-wrap"><summary id="followups-sum">Voir les textos que tu vas recevoir (démo)</summary><div class="followups" id="followups"></div></details>
+        <div class="c-end">
+          <button class="btn" id="c-done" type="button">Terminé</button>
+          <button class="link" id="c-new" type="button" style="background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit">Prendre un autre rendez-vous</button>
+        </div>
       </div>
     </div>
   </div>
@@ -508,165 +612,485 @@
   document.querySelectorAll('.reveal').forEach(x => io.observe(x));
 
   // ---------- RÉSERVATION EN LIGNE ----------
-  const STEP = 15;          // les heures proposées avancent de 15 en 15 minutes
+  // Un seul barbier : l'étape « barbier » est cachée. Services et horaires : tout en haut du script.
+  const BARBERS = [{ id: BARBER.id, name: BARBER.name, role: 'Barbier', days: [0,1,2,3,4,5,6] }];
+  const SALON = { name:'HDCUTS', address:'860, rue Sauvé Est, Montréal (QC) H2C 1Z2', site:'hdcuts.givrik.com', phone: PHONE };
+  const STEP = 15;          // les heures avancent de 15 en 15 minutes
   const DAYS_AHEAD = 21;
+  const RETURN_WEEKS = 3;   // rappel de retour après la coupe
   const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
-  const sel = { service:null, date:null, time:null };
-  let busy = new Set(), stopWatch = null, submitting = false;
-  const slotsFor = (start, dur) => Array.from({length: Math.ceil(dur / STEP)}, (_, i) => hhmm(start + i * STEP));
+  const toMin = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3));
+  // Heures à la québécoise : 10 h, 14 h 30
+  const qcTime = t => { const h = Number(t.slice(0,2)), m = t.slice(3); return m === '00' ? `${h} h` : `${h} h ${m}`; };
+  const longDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'long', day:'numeric', month:'long' });
+  const shortDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '');
+  const dayWord = date => {
+    const diff = Math.round((new Date(date + 'T00:00') - new Date(ymd(new Date()) + 'T00:00')) / 864e5);
+    return diff === 0 ? "aujourd'hui" : diff === 1 ? 'demain' : shortDay(date);
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 
+  const sel = { barber:'any', service:null, date:null, time:null };
+  let busyAll = {}, loaded = false, submitting = false, moving = null;   // busyAll = { date: { idBarbier: Set des heures prises } }
+  const busyOn = (date, id) => (busyAll[date] && busyAll[date][id]) || new Set();
+  const busyOf = id => busyOn(sel.date, id);
+  const opensOn = wd => !!schedule[wd];
+  const teamFor = (wd, barber) => !opensOn(wd) ? [] : BARBERS.filter(b => b.days.includes(wd) && (barber === 'any' || barber === b.id));
+  const workingOn = wd => teamFor(wd, sel.barber);
+  const dates = [];
+  for (let i = 0; i < DAYS_AHEAD; i++) { const d = new Date(); d.setDate(d.getDate() + i); dates.push(ymd(d)); }
+
+  // Créneaux libres pour un jour, un service et un barbier (ou « peu importe »)
+  function freeSlots(date, dur, barber){
+    const wd = new Date(date + 'T00:00').getDay(); if (!opensOn(wd)) return [];
+    const [open, close] = schedule[wd], team = teamFor(wd, barber);
+    const nowMin = date === ymd(new Date()) ? new Date().getHours() * 60 + new Date().getMinutes() + 30 : -1;
+    const out = [];
+    for (let m = open * 60; m + dur <= close * 60; m += STEP) {
+      if (m < nowMin || m % 30) continue;
+      const need = Array.from({length: Math.ceil(dur / STEP)}, (_, i) => hhmm(m + i * STEP));
+      const who = team.find(b => need.every(x => !busyOn(date, b.id).has(x)));
+      if (who) out.push({ date, time: hhmm(m), barber: who });
+    }
+    return out;
+  }
+  const nextFree = (barber, dur) => { for (const d of dates) { const f = freeSlots(d, dur, barber); if (f.length) return f[0]; } return null; };
+
+  // 1. Services (prix + durée)
   el('svc-grid').innerHTML = SERVICES.map(s =>
     `<button type="button" class="svc" data-svc="${s.id}"><b>${s.name}</b><small>${s.price} $ · ${s.dur} min</small></button>`).join('');
   el('svc-grid').onclick = e => {
     const b = e.target.closest('.svc'); if (!b) return;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === b));
     sel.service = SERVICES.find(s => s.id === b.dataset.svc);
-    sel.time = null; renderSlots();
+    sel.time = null; renderBarbers(); renderSlots();
   };
 
-  const days = [];
-  for (let i = 0; i < DAYS_AHEAD; i++) { const d = new Date(); d.setDate(d.getDate() + i); days.push(d); }
-  el('days').innerHTML = days.map((d, i) =>
-    `<button type="button" class="day" data-date="${ymd(d)}" ${schedule[d.getDay()] ? '' : 'disabled'}>
-      <small>${i === 0 ? 'Auj.' : JOURS[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('');
+  // 2. Barbiers (prochaine disponibilité + « peu importe »)
+  function renderBarbers(){
+    const dur = sel.service ? sel.service.dur : STEP;
+    const nextTxt = id => {
+      if (!loaded) return '<small class="next none">Disponibilités…</small>';
+      const n = nextFree(id, dur);
+      return n ? `<small class="next">Libre ${dayWord(n.date)} à ${qcTime(n.time)}</small>` : `<small class="next none">Complet ces ${DAYS_AHEAD / 7} semaines</small>`;
+    };
+    el('barber-grid').innerHTML =
+      `<button type="button" class="barber${sel.barber === 'any' ? ' on' : ''}" data-b="any"><span class="av">★</span><span><b>Peu importe</b><small>Le premier disponible</small>${nextTxt('any')}</span></button>` +
+      BARBERS.map(b => `<button type="button" class="barber${sel.barber === b.id ? ' on' : ''}" data-b="${b.id}"><span class="av">${b.name[0]}</span><span><b>${b.name}</b><small>${b.role}</small>${nextTxt(b.id)}</span></button>`).join('');
+  }
+  el('barber-grid').onclick = e => {
+    const b = e.target.closest('.barber'); if (!b) return;
+    sel.barber = b.dataset.b; sel.time = null;
+    renderBarbers(); refreshDays();
+  };
+
+  // 3. Jour et heure
+  el('days').innerHTML = dates.map((d, i) =>
+    `<button type="button" class="day" data-date="${d}"><small>${i === 0 ? 'Auj.' : i === 1 ? 'Dem.' : JOURS[new Date(d + 'T00:00').getDay()]}</small><b>${new Date(d + 'T00:00').getDate()}</b></button>`).join('');
   el('days').onclick = e => {
     const b = e.target.closest('.day'); if (!b || b.disabled) return;
     document.querySelectorAll('.day').forEach(x => x.classList.toggle('on', x === b));
-    sel.date = b.dataset.date; sel.time = null;
-    busy = new Set(); renderSlots(true);
-    if (stopWatch) { stopWatch(); stopWatch = null; }
-    startWatch(sel.date);
+    sel.date = b.dataset.date; sel.time = null; renderSlots();
   };
-  function startWatch(date){
-    if (date !== sel.date) return;
-    if (!window.watchBusy) return setTimeout(() => startWatch(date), 150);
-    stopWatch = window.watchBusy(date, map => { if (date === sel.date) { busy = map[BARBER.id] || new Set(); renderSlots(); } });
-  }
-  // Premier jour ouvert (on saute aujourd'hui s'il reste moins d'une heure)
-  {
-    const t = schedule[today];
-    const late = !t || now.getHours() * 60 + now.getMinutes() + 60 > t[1] * 60;
-    const first = [...document.querySelectorAll('.day:not(:disabled)')].find(b => !(late && b.dataset.date === ymd(now)));
-    if (first) first.click();
+  function refreshDays(){
+    document.querySelectorAll('.day').forEach(b => {
+      b.disabled = !workingOn(new Date(b.dataset.date + 'T00:00').getDay()).length;
+      if (b.disabled) b.classList.remove('on');
+    });
+    if (document.querySelector('.day.on')) { renderSlots(); return; }
+    sel.date = null;
+    const todayHours = schedule[new Date().getDay()];
+    const lateToday = !todayHours || new Date().getHours() * 60 + new Date().getMinutes() + 60 > todayHours[1] * 60;
+    const firstOpen = [...document.querySelectorAll('.day:not(:disabled)')].find(b => !(lateToday && b.dataset.date === ymd(new Date())));
+    if (firstOpen) firstOpen.click(); else renderSlots();
   }
 
-  function renderSlots(loading){
-    const box = el('slots');
-    if (!sel.service || !sel.date) { box.innerHTML = '<span class="hint">Choisis d\'abord un service.</span>'; return; }
-    if (loading) { box.innerHTML = '<span class="hint">Chargement des disponibilités…</span>'; return; }
+  function renderSlots(){
+    const box = el('slots'), wl = el('waitlist');
+    renderSummary();
+    if (!sel.service) { box.innerHTML = '<span class="hint">Choisis d\'abord ton service.</span>'; wl.innerHTML = ''; return; }
+    if (!sel.date) { box.innerHTML = '<span class="hint">Choisis un jour.</span>'; wl.innerHTML = ''; return; }
+    if (!loaded) { box.innerHTML = '<span class="hint">Chargement des disponibilités…</span>'; return; }
     const d = new Date(sel.date + 'T00:00'), [open, close] = schedule[d.getDay()];
-    const isToday = sel.date === ymd(new Date());
-    const nowMin = new Date().getHours() * 60 + new Date().getMinutes() + 30;
-    const out = []; let anyFree = false;
-    for (let m = open * 60; m + sel.service.dur <= close * 60; m += STEP) {
-      if (isToday && m < nowMin) continue;
-      const t = hhmm(m), label = t.replace(':', ' h ');
-      const taken = busy.has(t);
-      const free = slotsFor(m, sel.service.dur).every(x => !busy.has(x));
+    const team = workingOn(d.getDay()), dur = sel.service.dur;
+    const nowMin = sel.date === ymd(new Date()) ? new Date().getHours() * 60 + new Date().getMinutes() + 30 : -1;
+    const groups = { 'Matin':[], 'Après-midi':[], 'Soir':[] };
+    let anyFree = false;
+    for (let m = open * 60; m + dur <= close * 60; m += STEP) {
+      if (m < nowMin) continue;
+      const t = hhmm(m), label = qcTime(t);
+      const need = Array.from({length: Math.ceil(dur / STEP)}, (_, i) => hhmm(m + i * STEP));
+      const taken = team.every(b => busyOf(b.id).has(t));
+      const free = team.some(b => need.every(x => !busyOf(b.id).has(x)));
       if (sel.time === t && !free && !submitting) sel.time = null;
       if (free) anyFree = true;
-      // On ne montre que les heures rondes et demies, plus celles qui suivent juste un rendez-vous
-      const showable = m % 30 === 0 || (busy.has(hhmm(m - STEP)) && free);
-      if (!showable) continue;
-      out.push(taken
+      if (m % 30 && !(free && team.some(b => busyOf(b.id).has(hhmm(m - STEP))))) continue;
+      const g = m < 720 ? 'Matin' : m < 1020 ? 'Après-midi' : 'Soir';
+      groups[g].push(taken
         ? `<button type="button" class="slot taken" disabled aria-label="${label}, déjà pris"><span>${label}</span><small>Pris</small></button>`
         : `<button type="button" class="slot${sel.time === t ? ' on' : ''}" data-t="${t}" ${free ? '' : 'disabled title="Pas assez de temps avant le prochain rendez-vous"'}>${label}</button>`);
     }
-    box.innerHTML = anyFree ? out.join('') : '<span class="hint">Plus de place ce jour-là 😕 Essaie un autre jour.</span>';
+    box.innerHTML = anyFree
+      ? Object.entries(groups).filter(([, a]) => a.length).map(([g, a]) => `<div class="slot-group"><h4>${g}</h4><div class="slots">${a.join('')}</div></div>`).join('')
+      : `<span class="hint">Plus de place ${dayWord(sel.date)} pour ce service.</span>`;
+    renderWaitlist(!anyFree);
+    renderSummary();
   }
   el('slots').onclick = e => {
     const b = e.target.closest('.slot'); if (!b || b.disabled) return;
     sel.time = b.dataset.t; renderSlots();
   };
+  function renderSummary(){
+    const s = el('summary');
+    if (!sel.service || !sel.date || !sel.time) { s.hidden = true; return; }
+    const bName = sel.barber === 'any' ? 'le premier barbier disponible' : BARBERS.find(b => b.id === sel.barber).name;
+    s.hidden = false;
+    s.innerHTML = `<b>${sel.service.name}</b> · ${sel.service.price} $ · ${sel.service.dur} min<br>${longDay(sel.date)} à <b>${qcTime(sel.time)}</b> avec ${esc(bName)}${moving ? '<br><small>Ton ancien rendez-vous sera libéré quand tu confirmes.</small>' : ''}`;
+  }
 
-  el('r-phone').addEventListener('input', e => {
+  // Liste d'attente : « Préviens-moi si une place se libère »
+  function renderWaitlist(full){
+    const wl = el('waitlist');
+    if (!sel.service || !sel.date) { wl.innerHTML = ''; return; }
+    wl.innerHTML = `${full ? '' : 'Aucune heure ne te convient ? '}<button type="button" class="link" id="wl-open">Préviens-moi si une place se libère ${dayWord(sel.date)}</button>`;
+  }
+  el('waitlist').onclick = e => {
+    if (e.target.id === 'wl-open') {
+      el('waitlist').innerHTML = `<div class="wl-box"><p>On t'envoie un texto dès qu'une place se libère ${dayWord(sel.date)} pour un ${esc(sel.service.name.toLowerCase())}. Le premier qui répond l'obtient.</p>
+        <div class="row"><div><label for="wl-name">Nom</label><input id="wl-name" maxlength="60" value="${esc(el('r-name').value)}"></div>
+        <div><label for="wl-phone">Cellulaire</label><input id="wl-phone" type="tel" inputmode="tel" placeholder="000 000-0000" value="${esc(el('r-phone').value)}"></div></div>
+        <button type="button" class="btn sm" id="wl-save">M'inscrire sur la liste d'attente</button></div>`;
+      el('wl-phone').addEventListener('input', fmtPhone);
+    }
+    if (e.target.id === 'wl-save') {
+      const name = el('wl-name').value.trim(), phone = el('wl-phone').value.trim();
+      if (!name || phone.replace(/\D/g, '').length < 10) { el('wl-name').classList.toggle('err', !name); el('wl-phone').classList.add('err'); return; }
+      const list = store.get('hd-waitlist', []);
+      list.push({ date: sel.date, barber: sel.barber, service: sel.service.name, name, phone, at: Date.now() });
+      store.set('hd-waitlist', list);
+      const rank = list.filter(w => w.date === sel.date).length;
+      el('waitlist').innerHTML = `<div class="wl-box"><p>✅ C'est noté, ${esc(name)} : tu es <b>n° ${rank}</b> sur la liste d'attente ${dayWord(sel.date)}.</p>
+        <div class="sms-when">Texto que tu recevras si une place se libère (démo)</div>
+        <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(sel.date)} à 15 h. Elle est à toi si tu réserves dans les 15 prochaines minutes : ${SALON.site}/#reserver</div></div>`;
+    }
+  };
+
+  // Téléphone québécois : 514 452-9798
+  function fmtPhone(e){
     let d = e.target.value.replace(/\D/g, '');
     if (d.length === 11 && d[0] === '1') d = d.slice(1);
     d = d.slice(0, 10);
-    e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d.length ? `(${d}` : '';
+    e.target.value = d.length > 6 ? `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0,3)} ${d.slice(3)}` : d;
     e.target.classList.remove('err');
-  });
+  }
+  el('r-phone').addEventListener('input', fmtPhone);
 
+  // Crée la réservation (formulaire ou chatbot)
+  async function makeBooking({ service, date, time, barber, name, phone, sms }){
+    const start = toMin(time), need = Array.from({length: Math.ceil(service.dur / STEP)}, (_, i) => hhmm(start + i * STEP));
+    const who = teamFor(new Date(date + 'T00:00').getDay(), barber).find(b => need.every(x => !busyOn(date, b.id).has(x)));
+    if (!who) { const er = new Error('taken'); er.code = 'permission-denied'; throw er; }
+    const resa = {
+      barber: who.id, barberName: who.name, ref: Math.random().toString(36).slice(2, 6).toUpperCase(),
+      name: name.slice(0, 60), phone: phone.slice(0, 20), service: service.name, price: service.price, duration: service.dur,
+      date, time, slots: need, smsReminder: !!sms
+    };
+    if (!window.book) throw new Error('offline');
+    // Firebase n'accepte que les champs prévus par ses règles : le choix du texto reste sur l'appareil (démo)
+    const { smsReminder, ...data } = resa;
+    resa.id = await window.book(data);
+    const mine = store.get('hd-mine', []); mine.push(resa); store.set('hd-mine', mine);
+    renderMine();
+    return resa;
+  }
+
+  // 4. Envoi du formulaire
   el('form').onsubmit = async e => {
     e.preventDefault();
     const err = el('form-err'); err.style.display = 'none';
     const name = el('r-name').value.trim(), phone = el('r-phone').value.trim();
-    const okPhone = phone.replace(/\D/g, '').length >= 10;
     el('r-name').classList.toggle('err', !name);
-    el('r-phone').classList.toggle('err', !okPhone);
+    el('r-phone').classList.toggle('err', phone.replace(/\D/g, '').length < 10);
     let msg = '';
     if (!sel.service) msg = 'Choisis un service.';
     else if (!sel.date) msg = 'Choisis un jour.';
     else if (!sel.time) msg = 'Choisis une heure.';
-    else if (!name || !okPhone) msg = 'Entre ton nom et un numéro de téléphone valide.';
+    else if (!name || phone.replace(/\D/g, '').length < 10) msg = 'Entre ton nom et un numéro de cellulaire valide.';
     if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
-
-    const start = Number(sel.time.slice(0,2)) * 60 + Number(sel.time.slice(3));
-    const resa = {
-      barber: BARBER.id, barberName: BARBER.name,
-      ref: Math.random().toString(36).slice(2, 6).toUpperCase(),
-      name: name.slice(0, 60), phone: phone.slice(0, 20),
-      service: sel.service.name, price: sel.service.price, duration: sel.service.dur,
-      date: sel.date, time: sel.time, slots: slotsFor(start, sel.service.dur)
-    };
     const btn = el('book-btn'); btn.disabled = true; btn.textContent = 'Réservation en cours…';
     submitting = true;
     try {
-      if (!window.book) throw new Error('offline');
-      await window.book(resa);
-      const d = new Date(resa.date + 'T00:00');
-      el('c-ref').textContent = '#' + resa.ref;
-      el('c-text').textContent = `${resa.service}, le ${d.toLocaleDateString('fr-CA', {weekday:'long', day:'numeric', month:'long'})} à ${resa.time.replace(':', ' h ')}. On t'attend, ${resa.name} !`;
-      el('form').style.display = 'none'; el('confirm').style.display = 'block';
+      const resa = await makeBooking({ service: sel.service, date: sel.date, time: sel.time, barber: sel.barber, name, phone, sms: el('r-sms').checked });
+      if (moving) { await cancelResa(moving, true); moving = null; }
+      showConfirm(resa);
       sel.time = null;
     } catch (ex) {
       console.error(ex);
       err.textContent = ex.code === 'permission-denied'
-        ? 'Oups, ce créneau vient d\'être pris. Choisis une autre heure.'
+        ? 'Oups, ce créneau vient d\'être pris par quelqu\'un d\'autre. Choisis une autre heure.'
         : 'La réservation n\'a pas pu être envoyée. Vérifie ta connexion et réessaie.';
-      err.style.display = 'block';
-      sel.time = null;
+      err.style.display = 'block'; sel.time = null;
     } finally {
-      submitting = false;
-      btn.disabled = false; btn.textContent = 'Confirmer la réservation';
-      renderSlots();
+      submitting = false; btn.disabled = false; btn.textContent = 'Confirmer la réservation'; renderSlots();
     }
   };
-  el('c-new').onclick = () => { el('confirm').style.display = 'none'; el('form').style.display = 'grid'; sel.time = null; renderSlots(); };
 
-  // ---------- CHATBOT (réponses simples, à brancher sur une IA plus tard) ----------
+  // 5. Confirmation : calendrier, annuler / déplacer, textos automatiques
+  let current = null;
+  const calStamp = (date, min) => date.replace(/-/g, '') + 'T' + hhmm(min).replace(':', '') + '00';
+  function showConfirm(r, existing){
+    current = r;
+    document.querySelector('#confirm h3').textContent = existing ? 'Ton rendez-vous' : "C'est réservé !";
+    el('c-ok').hidden = false; el('followups-wrap').open = false;
+    el('followups-sum').textContent = 'Voir les textos que tu vas recevoir (démo)';
+    el('c-ref').textContent = '#' + r.ref;
+    el('c-text').textContent = `${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. On t'attend, ${r.name} !`;
+    const start = toMin(r.time), title = `${r.service} · ${SALON.name}`;
+    el('c-gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+      '&dates=' + calStamp(r.date, start) + '/' + calStamp(r.date, start + r.duration) + '&ctz=America/Toronto&location=' + encodeURIComponent(SALON.address) +
+      '&details=' + encodeURIComponent(`Avec ${r.barberName} · Réservation #${r.ref}`);
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Givrik//HDCUTS//FR','BEGIN:VEVENT','UID:' + r.ref + '@hdcuts.givrik.com',
+      'DTSTART;TZID=America/Toronto:' + calStamp(r.date, start), 'DTEND;TZID=America/Toronto:' + calStamp(r.date, start + r.duration),
+      'SUMMARY:' + title, 'LOCATION:' + SALON.address.replace(/,/g, '\\,'), 'DESCRIPTION:Avec ' + r.barberName + ' · #' + r.ref,
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Rappel','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    el('c-ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    el('manage').hidden = true;
+    renderFollowups(r);
+    el('form').style.display = 'none'; el('confirm').style.display = 'block';
+    el('confirm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderFollowups(r){
+    const back = new Date(r.date + 'T00:00'); back.setDate(back.getDate() + RETURN_WEEKS * 7);
+    const sms = r.smsReminder ? `
+      <div class="sms-when">Maintenant</div>
+      <div class="sms">${SALON.name} : c'est réservé ! ${esc(r.service)} avec ${esc(r.barberName)}, ${longDay(r.date)} à ${qcTime(r.time)}. Annuler ou déplacer : ${SALON.site}/r/${r.ref}</div>
+      <div class="sms-when">La veille, 18 h</div>
+      <div class="sms">Rappel : ton rendez-vous est demain à ${qcTime(r.time)} avec ${esc(r.barberName)}. Réponds 1 pour confirmer ou 2 pour annuler. STOP pour ne plus recevoir de textos.</div>` :
+      `<p class="sms-note">Tu as décoché le rappel : aucun texto la veille.</p>`;
+    el('followups').innerHTML = `${sms}
+      <div class="sms-when">${RETURN_WEEKS} semaines plus tard · ${shortDay(ymd(back))}</div>
+      <div class="sms">Salut ${esc(r.name)} ! Ça fait ${RETURN_WEEKS} semaines depuis ta coupe 💈 On te garde une place avec ${esc(r.barberName)} ? Réserve en 30 secondes : ${SALON.site}</div>
+      <p class="sms-note">Démo : aucun texto n'est réellement envoyé. Sur le site d'un client, ils partent automatiquement.</p>`;
+  }
+  el('c-manage').onclick = () => { el('manage').hidden = !el('manage').hidden; };
+  async function cancelResa(r, quiet){
+    try { if (window.cancelBooking) await window.cancelBooking(r); } catch (ex) { console.warn('Annulation simulée (démo) :', ex.code || ex.message); }
+    store.set('hd-mine', store.get('hd-mine', []).filter(x => x.ref !== r.ref));
+    if (quiet) return;
+    const waiting = store.get('hd-waitlist', []).filter(w => w.date === r.date);
+    el('manage').hidden = true;
+    el('c-text').textContent = `Ton rendez-vous du ${longDay(r.date)} à ${qcTime(r.time)} est annulé. Merci de nous avoir prévenus !`;
+    el('c-ref').textContent = '#' + r.ref;
+    document.querySelector('#confirm h3').textContent = 'Rendez-vous annulé';
+    el('c-ok').hidden = true; renderMine();
+    el('followups-sum').textContent = 'Ce qui se passe ensuite (démo)'; el('followups-wrap').open = true;
+    el('followups').innerHTML = `
+      <div class="sms-when">Tout de suite, à la 1re personne sur la liste d'attente${waiting.length ? ` (${esc(waiting[0].name)})` : ''}</div>
+      <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(r.date)} à ${qcTime(r.time)} avec ${esc(r.barberName)}. Elle est à toi si tu réserves dans les 15 prochaines minutes : ${SALON.site}/#reserver</div>
+      <p class="sms-note">${waiting.length ? 'La place est proposée automatiquement à la liste d\'attente.' : 'Personne sur la liste d\'attente ce jour-là : la place redevient libre sur le site.'}</p>`;
+  }
+  el('c-cancel').onclick = () => current && cancelResa(current, false);
+  el('c-move').onclick = () => {
+    if (!current) return;
+    moving = current;
+    el('confirm').style.display = 'none'; el('form').style.display = 'grid';
+    const s = SERVICES.find(x => x.name === current.service);
+    document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x.dataset.svc === s.id));
+    sel.service = s; sel.barber = current.barber; sel.time = null;
+    el('r-name').value = current.name; el('r-phone').value = current.phone;
+    renderBarbers(); refreshDays();
+    el('form').scrollIntoView({ behavior: 'smooth' });
+  };
+  function backToForm(){ el('confirm').style.display = 'none'; el('form').style.display = 'grid'; sel.time = null; renderSlots(); renderMine(); }
+  // Terminé : on revient à la page, avec le rendez-vous affiché en haut du formulaire
+  el('c-done').onclick = () => { backToForm(); (el('my-rdv').hidden ? el('form') : el('my-rdv')).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  el('c-new').onclick = () => { backToForm(); el('svc-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+
+  // « Ton rendez-vous » : visible à chaque retour sur le site (gardé sur l'appareil)
+  function renderMine(){
+    const today = ymd(new Date()), box = el('my-rdv');
+    const mine = store.get('hd-mine', []).filter(r => r.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    if (!mine.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = `<h4>✓ ${mine.length > 1 ? 'Tes rendez-vous confirmés' : 'Ton rendez-vous est confirmé'}</h4>` +
+      mine.map(r => `<div class="rdv"><div><b>${esc(r.service)} avec ${esc(r.barberName)}</b><small>${longDay(r.date)} à ${qcTime(r.time)} · #${esc(r.ref)}</small></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">Gérer</button></div>`).join('') +
+      `<p class="sms-note">Une question ? Écris ou appelle YaniQ au <span style="white-space:nowrap">${SALON.phone}</span>.</p>`;
+  }
+  el('my-rdv').onclick = e => {
+    const b = e.target.closest('[data-ref]'); if (!b) return;
+    const r = store.get('hd-mine', []).find(x => x.ref === b.dataset.ref);
+    if (r) { showConfirm(r, true); el('manage').hidden = false; }
+  };
+  renderMine();
+
+  // Disponibilités des 14 prochains jours, en direct (attend que Firebase soit chargé)
+  (function startWatch(){
+    if (!window.watchBusyRange) return setTimeout(startWatch, 150);
+    window.watchBusyRange(dates[0], dates[dates.length - 1], map => {
+      busyAll = map; loaded = true;
+      renderBarbers(); renderSlots();
+      if (chatState.waitingData) { chatState.waitingData = false; proposeSlots(); }
+    });
+  })();
+  renderBarbers(); refreshDays();
+
+  // Carte : chargée seulement au clic (pas de témoins Google avant)
+  el('map-load').onclick = () => {
+    el('map-load').outerHTML = '<iframe title="Carte : HDCUTS, 860 rue Sauvé Est" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=860+rue+Sauv%C3%A9+Est,+Montr%C3%A9al,+QC&output=embed"></iframe>';
+  };
+
+  // ---------- CHATBOT : répond aux questions ET réserve ----------
   const chat = el('chat'), msgs = el('msgs'), input = el('chat-text');
   let started = false;
-  const goBook = () => setTimeout(() => el('reserver').scrollIntoView({behavior:'smooth'}), 900);
+  const chatState = { step: null, want: {}, service: null, pick: null, name: '', phone: '', waitingData: false };
+
+  const svcPrice = id => SERVICES.find(s => s.id === id).price;
   const answers = [
-    { keys:['horaire','heure','ouvert','ferm','quand'], text:() => `Horaires : ${hoursText}. Le mieux, c'est de réserver en ligne 👇`, action: goBook },
-    { keys:['prix','combien','tarif','coût','cout','$'], text:() => SERVICES.map(s => `${s.name} ${s.price} $`).join(', ') + '.' },
-    { keys:['adresse','où','ou est','situé','metro','métro','parking','park'], text:() => `C'est au ${ADDRESS}. Tu trouveras le lien vers la carte dans la section Contact.` },
-    { keys:['réserv','reserv','rendez','rdv','place','dispo','booker','book'], text:() => "Tu peux réserver directement ici, ça prend 30 secondes. Je t'y emmène 👇", action: goBook },
-    { keys:['design','motif','ligne','contour'], text:() => "Oui, YaniQ fait les contours et les designs sur mesure. Tu peux montrer une photo de ce que tu veux au rendez-vous." },
-    { keys:['barbe'], text:() => `Taille de barbe ${SERVICES.find(s => s.id === 'barbe').price} $, ou le combo dégradé + barbe à ${SERVICES.find(s => s.id === 'combo').price} $.` },
-    { keys:['insta','tiktok','snap','photo','travail'], text:() => "Les dernières coupes sont sur Instagram @hdcuts4life et TikTok @yaniqhdcuts4life 🔥" },
-    { keys:['annul','retard','change'], text:() => `Pour annuler ou changer un rendez-vous, écris ou appelle au ${PHONE}, idéalement 24 h avant.` },
-    { keys:['bonjour','salut','allo','yo','hello','wesh'], text:() => "Salut ! Comment je peux t'aider ? 😊" },
-    { keys:['merci'], text:() => "Avec plaisir ! À bientôt chez HDCUTS ✂️" }
+    { keys: ['horaire','heure d','heures','ouvert','ferm','quand'], text: `Horaires : ${hoursText}. Je peux te trouver une place : écris par exemple « samedi matin ».` },
+    { keys: ['prix','combien','tarif','coût','cout','$'], text: SERVICES.map(s => `${s.name} ${s.price} $`).join(', ') + '.' },
+    { keys: ['adresse','où','ou est','situé','metro','métro','parking','stationnement'], text: `C'est au ${ADDRESS}. La carte et l'itinéraire sont dans la section Réservation.` },
+    { keys: ['design','motif','ligne','contour'], text: "Oui, YaniQ fait les contours et les designs sur mesure. Tu peux montrer une photo de ce que tu veux au rendez-vous." },
+    { keys: ['barbe'], text: `Taille de barbe ${svcPrice('barbe')} $, ou le combo dégradé + barbe à ${svcPrice('combo')} $.` },
+    { keys: ['insta','tiktok','snap','photo','travail'], text: "Les dernières coupes sont sur Instagram @hdcuts4life et TikTok @yaniqhdcuts4life 🔥" },
+    { keys: ['annul','déplac','deplac','retard','changer mon'], text: "Pour annuler ou déplacer, utilise le bouton « Annuler ou déplacer » après ta réservation, ou « Gérer » dans la section Réservation. Merci de prévenir au moins 24 h d'avance !" },
+    { keys: ['merci'], text: "Avec plaisir ! À bientôt chez HDCUTS ✂️" },
+    { keys: ['bonjour','salut','allo','yo','hello','wesh'], text: "Salut ! Je peux te trouver une place : écris par exemple « demain après 17 h » 😊" }
   ];
-  function add(text, who){ const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text; msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; }
-  function reply(q){
+
+
+  function add(text, who, choices){
+    const m = document.createElement('div');
+    m.className = 'msg ' + who; m.textContent = text;
+    if (choices && choices.length) {
+      const c = document.createElement('div'); c.className = 'choices';
+      choices.forEach(ch => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = ch.label;
+        b.onclick = () => { c.querySelectorAll('button').forEach(x => x.disabled = true); add(ch.label, 'user'); ch.fn(); };
+        c.appendChild(b);
+      });
+      m.appendChild(c);
+    }
+    msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function botSay(text, choices){
     const t = document.createElement('div'); t.className = 'msg bot typing'; t.innerHTML = '<i></i><i></i><i></i>';
     msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
-    const found = answers.find(a => a.keys.some(k => q.toLowerCase().includes(k)));
-    setTimeout(() => {
-      t.remove();
-      add(found ? found.text() : `Bonne question ! Pour ça, écris ou appelle YaniQ au ${PHONE}, ou choisis une option ci-dessous.`, 'bot');
-      if (found && found.action) found.action();
-    }, 700 + Math.random() * 500);
+    setTimeout(() => { t.remove(); add(text, 'bot', choices); }, 600 + Math.random() * 400);
+  }
+
+  // Comprendre « demain après 17 h », « samedi matin avec YaniQ », « un fade vendredi vers 14 h »…
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function parseWant(q){
+    const t = ' ' + norm(q) + ' ', w = {};
+    const offs = { "aujourd": 0, "apres-demain": 2, "apres demain": 2 };
+    for (const k in offs) if (t.includes(k)) w.dayOffset = offs[k];
+    if (w.dayOffset === undefined && /\bdemain\b/.test(t)) w.dayOffset = 1;
+    const wd = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(d => t.includes(d));
+    if (wd >= 0 && w.dayOffset === undefined) w.weekday = wd;
+    let m;
+    if ((m = t.match(/apres (\d{1,2}) ?h?/))) w.from = Number(m[1]) * 60;
+    if ((m = t.match(/avant (\d{1,2}) ?h?/))) w.to = Number(m[1]) * 60;
+    if ((m = t.match(/(?:vers|a) (\d{1,2}) ?h ?(\d{2})?/))) { const c = Number(m[1]) * 60 + Number(m[2] || 0); w.from = c - 60; w.to = c + 60; }
+    if (t.includes('apres-midi') || t.includes('aprem')) { w.from = 720; w.to = 1020; }
+    else if (t.includes('matin')) { w.to = 720; }
+    else if (t.includes('midi')) { w.from = 690; w.to = 810; }
+    if (t.includes('soir')) w.from = Math.max(w.from || 0, 1020);
+    const b = BARBERS.find(b => new RegExp('\\b' + b.id + '\\b').test(t)); if (b) w.barber = b.id;
+    if (/combo|forfait|(fade|degrade).{0,8}barbe|coupe et barbe|coupe \+ barbe/.test(t)) w.service = 'combo';
+    else if (/fade|degrade|taper/.test(t)) w.service = 'degrade';
+    else if (/design|contour|ligne/.test(t)) w.service = 'design';
+    else if (/barbe/.test(t)) w.service = 'barbe';
+    else if (/coupe|classique/.test(t)) w.service = 'classique';
+    return w;
+  }
+  const wantsBooking = q => /reserv|rendez|rdv|place|dispo|libre|booker|book|prendre/.test(norm(q)) ||
+    Object.keys(parseWant(q)).some(k => ['dayOffset','weekday','from','to'].includes(k));
+
+  function startBooking(q){
+    chatState.want = parseWant(q);
+    chatState.service = chatState.want.service ? SERVICES.find(s => s.id === chatState.want.service) : null;
+    if (!chatState.service) {
+      chatState.step = 'service';
+      botSay("Avec plaisir ! C'est pour quel service ?", SERVICES.map(s => ({ label: `${s.name} · ${s.price} $`, fn: () => { chatState.service = s; proposeSlots(); } })));
+    } else proposeSlots();
+  }
+  function proposeSlots(){
+    if (!loaded) { chatState.waitingData = true; botSay('Je regarde les disponibilités…'); return; }
+    const w = chatState.want, svc = chatState.service;
+    const fits = s => { const m = toMin(s.time); return (w.from === undefined || m >= w.from) && (w.to === undefined || m <= w.to); };
+    const collect = list => {
+      const found = [];
+      for (const d of list) {
+        for (const s of freeSlots(d, svc.dur, w.barber || 'any')) {
+          if (!fits(s)) continue;
+          if (!found.some(f => f.date === s.date && Math.abs(toMin(f.time) - toMin(s.time)) < 60)) found.push(s);
+          if (found.length >= 3) return found;
+        }
+      }
+      return found;
+    };
+    let asked = null;
+    if (w.dayOffset !== undefined) { const d = new Date(); d.setDate(d.getDate() + w.dayOffset); asked = ymd(d); }
+    else if (w.weekday !== undefined) asked = dates.find(d => new Date(d + 'T00:00').getDay() === w.weekday);
+    let found = asked ? collect([asked]) : collect(dates), intro = `Voici ce que j'ai pour un ${svc.name.toLowerCase()} (${svc.price} $) :`;
+    if (asked && !found.length) {
+      const wd = new Date(asked + 'T00:00').getDay();
+      const why = !opensOn(wd) ? `${dayWord(asked)}, on est fermés` :
+        (w.barber && !teamFor(wd, w.barber).length) ? `${BARBERS.find(b => b.id === w.barber).name} ne travaille pas ${dayWord(asked)}` :
+        `c'est complet ${dayWord(asked)} à ce moment-là`;
+      found = collect(dates.filter(d => d > asked));
+      intro = `Désolé, ${why}. ${found.length ? 'Les prochaines places qui te conviendraient :' : ''}`;
+    }
+    if (chatState.retry && found.length) intro = 'Voici d\'autres heures :';
+    chatState.retry = false;
+    chatState.step = 'pick';
+    if (!found.length) {
+      const alt = nextFree(w.barber || 'any', svc.dur);
+      botSay(alt ? `${asked ? intro + ' ' : ''}Je n'ai rien à cette heure-là d'ici ${DAYS_AHEAD / 7} semaines. La prochaine place, c'est ${dayWord(alt.date)} à ${qcTime(alt.time)} avec ${alt.barber.name}. Je te la réserve ?`
+                 : `Désolé, c'est complet ces ${DAYS_AHEAD / 7} prochaines semaines. Tu peux t'inscrire sur la liste d'attente dans le formulaire de réservation.`,
+        alt ? [{ label: 'Oui, celle-là', fn: () => pickSlot(alt) }, { label: 'Autre moment', fn: askAgain }] : []);
+      return;
+    }
+    botSay(intro, found.map(s => ({ label: `${dayWord(s.date)} · ${qcTime(s.time)}`, fn: () => pickSlot(s) }))
+      .concat([{ label: 'Autre moment', fn: askAgain }]));
+  }
+  function askAgain(){ chatState.step = 'when'; botSay('Pas de problème ! Dis-moi quand ça t\'arrange, par exemple « samedi matin » ou « jeudi après 18 h ».'); }
+  function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)} avec ${s.barber.name}. C'est à quel nom ?`); }
+  async function finishBooking(sms){
+    chatState.step = null;
+    try {
+      const r = await makeBooking({ service: chatState.service, date: chatState.pick.date, time: chatState.pick.time, barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms });
+      botSay(`C'est réservé ✂️ ${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. Numéro : #${r.ref}. ${sms ? 'Tu recevras un texto de rappel la veille.' : ''} Tu le retrouves aussi dans la section Réservation, sous « Ton rendez-vous ». À bientôt, ${r.name} !`);
+    } catch (ex) {
+      botSay(ex.code === 'permission-denied' ? "Oups, quelqu'un vient de prendre cette place. Je te propose d'autres heures :" : "La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.");
+      if (ex.code === 'permission-denied') { chatState.retry = true; setTimeout(proposeSlots, 1200); }
+    }
+  }
+
+  function reply(q){
+    const st = chatState.step;
+    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (pour la confirmation)`); return; }
+    if (st === 'phone') {
+      const d = q.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      if (d.length !== 10) { botSay('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.'); return; }
+      chatState.phone = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`; chatState.step = 'sms';
+      botSay('Je t\'envoie un rappel par texto la veille ?', [{ label: 'Oui, merci', fn: () => finishBooking(true) }, { label: 'Non', fn: () => finishBooking(false) }]);
+      return;
+    }
+    if (st === 'when') { const w = parseWant(q); chatState.want = { ...w, barber: w.barber || chatState.want.barber }; proposeSlots(); return; }
+    if (wantsBooking(q)) { startBooking(q); return; }
+    const lower = q.toLowerCase();
+    const found = answers.find(a => a.keys.some(k => lower.includes(k)));
+    botSay(found ? found.text : `Bonne question ! Pour ça, écris ou appelle YaniQ au ${PHONE}. Sinon, je peux te trouver une place : écris par exemple « samedi matin ».`);
   }
   function send(text){ if (!text.trim()) return; add(text, 'user'); input.value = ''; reply(text); }
+
   el('chat-toggle').onclick = () => {
     chat.classList.toggle('open');
-    if (!started) { started = true; setTimeout(() => add("Salut 👋 Je suis l'assistant de HDCUTS. Horaires, prix, réservation… demande-moi !", 'bot'), 300); }
+    if (!started) { started = true; setTimeout(() => add("Salut 👋 Je suis l'assistant de HDCUTS. Je peux te réserver une place avec YaniQ : écris par exemple « demain après 17 h » ou « samedi matin ».", 'bot'), 300); }
     if (chat.classList.contains('open')) setTimeout(() => input.focus(), 350);
   };
   el('chat-close').onclick = () => chat.classList.remove('open');
@@ -701,7 +1125,18 @@ if (firebaseConfig.apiKey === "A_REMPLACER") {
     all.push({ ...r, id: `${r.date}_${r.barber}_${r.time}`, status: 'confirmee', createdAt: Date.now() });
     localStorage.setItem(KEY, JSON.stringify(all));
     window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
+    return `${r.date}_${r.barber}_${r.time}`;
   };
+  window.watchBusyRange = (from, to, cb) => {
+    const build = () => { const map = {}; read().filter(r => r.date >= from && r.date <= to && r.status !== 'annulee').forEach(r => r.slots.forEach(s => { const d = map[r.date] = map[r.date] || {}; (d[r.barber] = d[r.barber] || new Set()).add(s); })); return map; };
+    cb(build()); const h = e => { if (e.key === KEY) cb(build()); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h);
+  };
+  window.cancelBooking = async r => {
+    const id = r.id || `${r.date}_${r.barber}_${r.time}`;
+    localStorage.setItem(KEY, JSON.stringify(read().filter(x => x.id !== id)));
+    window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
+  };
+
 } else {
   const { initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
   const { getFirestore, collection, query, where, onSnapshot, writeBatch, doc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
@@ -718,6 +1153,18 @@ if (firebaseConfig.apiKey === "A_REMPLACER") {
     r.slots.forEach(s => batch.set(doc(db, 'busy', `${r.date}_${r.barber}_${s}`), { date: r.date, barber: r.barber, res: id }));
     await batch.commit();
     return id;
+  };
+  window.watchBusyRange = (from, to, cb) =>
+    onSnapshot(query(collection(db, 'busy'), where('date', '>=', from), where('date', '<=', to)), snap => {
+      const map = {};
+      snap.docs.forEach(d => { const [date, who, slot] = d.id.split('_'); if (!date || !who || !slot) return; const day = map[date] = map[date] || {}; (day[who] = day[who] || new Set()).add(slot); });
+      cb(map);
+    }, err => { console.error(err); cb({}); });
+  window.cancelBooking = async r => {
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'reservations', r.id), { status: 'annulee' });
+    r.slots.forEach(s => batch.delete(doc(db, 'busy', `${r.date}_${r.barber}_${s}`)));
+    await batch.commit();
   };
 }
 </script>
