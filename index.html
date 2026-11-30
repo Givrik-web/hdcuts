@@ -1148,7 +1148,9 @@ if (firebaseConfig.apiKey === "A_REMPLACER") {
       cb(map);
     }, err => { console.error(err); cb({}); });
   window.book = async r => {
-    const id = `${r.date}_${r.barber}_${r.time}`, batch = writeBatch(db);
+    // Identifiant impossible à deviner : protège l'annulation en ligne
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join('');
+    const id = `${r.date}_${r.barber}_${r.time}_${key}`, batch = writeBatch(db);
     batch.set(doc(db, 'reservations', id), { ...r, status: 'confirmee', createdAt: serverTimestamp() });
     r.slots.forEach(s => batch.set(doc(db, 'busy', `${r.date}_${r.barber}_${s}`), { date: r.date, barber: r.barber, res: id }));
     await batch.commit();

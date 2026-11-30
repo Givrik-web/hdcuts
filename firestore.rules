@@ -1,0 +1,63 @@
+rules_version = '2';
+// Règles de sécurité Firestore — HDCUTS (hdcuts.givrik.com)
+// Public : voit seulement les heures prises (busy), réserve, et annule SA réservation.
+// Agenda : réservé aux courriels de la liste dans isAdmin().
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'givrik.web@gmail.com',
+          'COURRIEL_DE_YANNICK'   // à remplacer par le courriel de Yannick
+        ];
+    }
+
+    // L'heure prise doit correspondre à la réservation créée dans le même envoi
+    function busyMatchesReservation(id, b, r) {
+      return r.status == 'confirmee'
+        && r.date == b.date && r.barber == b.barber
+        && id.split('_').size() == 3
+        && id.split('_')[0] == b.date
+        && id.split('_')[1] == b.barber
+        && id.split('_')[2] in r.slots;
+    }
+
+    // Réservations : jamais lisibles par le public
+    match /reservations/{id} {
+      allow read, delete: if isAdmin();
+
+      // Création par le site : champs prévus seulement, statut « confirmee »
+      allow create: if request.resource.data.keys().hasOnly([
+            'barber','barberName','ref','name','phone','service','price','duration',
+            'date','time','slots','status','createdAt'])
+        && request.resource.data.keys().hasAll(['barber','name','phone','service','date','time','slots','status'])
+        && request.resource.data.status == 'confirmee'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.date is string && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.time is string && request.resource.data.time.matches('^\\d{2}:\\d{2}$')
+        && request.resource.data.slots is list && request.resource.data.slots.size() <= 12
+        && request.resource.data.createdAt == request.time;
+
+      // Annulation par le client (il connaît l'identifiant secret) ; l'agenda peut tout modifier
+      allow update: if isAdmin()
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status == 'annulee');
+    }
+
+    // Heures prises : lisibles par tous, sans nom ni téléphone
+    match /busy/{id} {
+      allow read: if true;
+      // Création seulement (une heure déjà prise ne peut pas être écrasée : pas de double réservation),
+      // et seulement avec la réservation créée dans le même envoi
+      allow create: if request.resource.data.keys().hasOnly(['date','barber','res'])
+        && busyMatchesReservation(id, request.resource.data,
+             getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.res)).data);
+      // Libérée quand la réservation est annulée, ou par l'agenda
+      allow delete: if isAdmin()
+        || getAfter(/databases/$(database)/documents/reservations/$(resource.data.res)).data.status == 'annulee';
+      allow update: if false;
+    }
+  }
+}
