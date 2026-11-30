@@ -41,9 +41,6 @@
   h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif-condensed,sans-serif;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
   h1,h2{font-style:italic}
 
-  /* Bande d'aperçu (à retirer à la mise en ligne) */
-  .preview{background:var(--red);color:#fff;text-align:center;font-size:.78rem;font-weight:600;padding:7px 12px;position:relative;z-index:70}
-
   /* NAV */
   nav{position:sticky;top:0;z-index:50;padding:14px 0;transition:padding .3s,box-shadow .3s;background:rgba(6,16,43,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   nav.scrolled{padding:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -146,16 +143,8 @@
   .shot-cta b{font-size:1.3rem}
   .shot .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
   .shot:hover .art{transform:scale(1.06)}
-  .shot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:rgba(238,242,255,.55);font-size:.8rem;padding:10px}
-  .shot .ph span{display:block;font-size:2rem;margin-bottom:4px}
   .shot .label{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(3,8,24,.9))}
   .shot .label h3{font-size:1.4rem;line-height:1}
-  .a1{background:radial-gradient(circle at 30% 30%,rgba(42,84,224,.55),transparent 60%),repeating-linear-gradient(45deg,#0c1a3d 0 12px,#0f1f47 12px 24px)}
-  .a2{background:linear-gradient(160deg,#16275a,#06102b)}
-  .a3{background:conic-gradient(from 200deg at 70% 40%,#3a0f1a,#0a1838 40%,#132555)}
-  .a4{background:radial-gradient(circle at 70% 70%,rgba(227,32,47,.3),transparent 50%),linear-gradient(#0f1f47,#06102b)}
-  .a5{background:repeating-radial-gradient(circle at 20% 80%,#0f1f47 0 18px,#0a1838 18px 36px)}
-  .a6{background:linear-gradient(120deg,#06102b 40%,#2a54e0 140%)}
   .insta-cta{margin-top:26px;display:flex;justify-content:center}
 
   /* RÉSEAUX */
@@ -335,8 +324,6 @@
 </head>
 <body>
 
-<div class="preview" id="preview">Aperçu de travail · prix, horaires et photos à confirmer avec YaniQ</div>
-
 <nav id="nav">
   <div class="container">
     <a href="#" class="brand">
@@ -480,7 +467,7 @@
             <div><label for="r-name">Nom</label><input id="r-name" placeholder="Ton nom" autocomplete="name" maxlength="60"></div>
             <div><label for="r-phone">Cellulaire</label><input id="r-phone" type="tel" inputmode="tel" placeholder="000 000-0000" autocomplete="tel"></div>
           </div>
-          <label class="opt"><input type="checkbox" id="r-sms" checked><span>Envoyez-moi un rappel par texto la veille de mon rendez-vous. <small>Seulement pour ce rendez-vous. Réponds STOP pour arrêter.</small></span></label>
+          <label class="opt" id="sms-opt" style="display:none"><input type="checkbox" id="r-sms"><span>Envoyez-moi un rappel par texto la veille de mon rendez-vous. <small>Seulement pour ce rendez-vous. Réponds STOP pour arrêter.</small></span></label>
         </div>
         <div class="summary" id="summary" hidden></div>
         <button class="btn" type="submit" id="book-btn" style="width:100%">Confirmer la réservation</button>
@@ -505,7 +492,7 @@
             <button class="btn danger" id="c-cancel" type="button">Annuler le rendez-vous</button>
           </div>
         </div>
-        <details class="followups-wrap" id="followups-wrap"><summary id="followups-sum">Voir les textos que tu vas recevoir (démo)</summary><div class="followups" id="followups"></div></details>
+        <details class="followups-wrap" id="followups-wrap" hidden><summary id="followups-sum">Voir les textos que tu vas recevoir</summary><div class="followups" id="followups"></div></details>
         <div class="c-end">
           <button class="btn" id="c-done" type="button">Terminé</button>
           <button class="link" id="c-new" type="button" style="background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit">Prendre un autre rendez-vous</button>
@@ -545,7 +532,6 @@
 <script>
   /* =========================================================
      INFOS DU SALON : tout se change ici
-     (prix, durées et horaires = PROVISOIRES, à confirmer)
      ========================================================= */
   const BARBER = { id:'yaniq', name:'YaniQ' };
   const SERVICES = [
@@ -558,6 +544,7 @@
   // 0 = dimanche … 6 = samedi ; null = fermé ; [ouverture, fermeture] en heures
   const schedule = {0:null, 1:null, 2:[10,19], 3:[10,19], 4:[10,20], 5:[10,20], 6:[9,17]};
   const PHONE = '438 308-0407';
+  const SMS_ACTIF = false;   // textos (rappel, liste d'attente) : option à activer plus tard
   const ADDRESS = '860, rue Sauvé Est, Montréal';
 
   const el = id => document.getElementById(id);
@@ -760,7 +747,7 @@
   // Liste d'attente : « Préviens-moi si une place se libère »
   function renderWaitlist(full){
     const wl = el('waitlist');
-    if (!sel.service || !sel.date) { wl.innerHTML = ''; return; }
+    if (!SMS_ACTIF || !sel.service || !sel.date) { wl.innerHTML = ''; return; }
     wl.innerHTML = `${full ? '' : 'Aucune heure ne te convient ? '}<button type="button" class="link" id="wl-open">Préviens-moi si une place se libère ${dayWord(sel.date)}</button>`;
   }
   el('waitlist').onclick = e => {
@@ -779,12 +766,12 @@
       store.set('hd-waitlist', list);
       const rank = list.filter(w => w.date === sel.date).length;
       el('waitlist').innerHTML = `<div class="wl-box"><p>✅ C'est noté, ${esc(name)} : tu es <b>n° ${rank}</b> sur la liste d'attente ${dayWord(sel.date)}.</p>
-        <div class="sms-when">Texto que tu recevras si une place se libère (démo)</div>
+        <div class="sms-when">Texto que tu recevras si une place se libère</div>
         <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(sel.date)} à 15 h. Elle est à toi si tu réserves dans les 15 prochaines minutes : ${SALON.site}/#reserver</div></div>`;
     }
   };
 
-  // Téléphone québécois : 514 452-9798
+  // Téléphone : format 438 308-0407
   function fmtPhone(e){
     let d = e.target.value.replace(/\D/g, '');
     if (d.length === 11 && d[0] === '1') d = d.slice(1);
@@ -829,7 +816,7 @@
     const btn = el('book-btn'); btn.disabled = true; btn.textContent = 'Réservation en cours…';
     submitting = true;
     try {
-      const resa = await makeBooking({ service: sel.service, date: sel.date, time: sel.time, barber: sel.barber, name, phone, sms: el('r-sms').checked });
+      const resa = await makeBooking({ service: sel.service, date: sel.date, time: sel.time, barber: sel.barber, name, phone, sms: SMS_ACTIF && el('r-sms').checked });
       if (moving) { await cancelResa(moving, true); moving = null; }
       showConfirm(resa);
       sel.time = null;
@@ -851,7 +838,7 @@
     current = r;
     document.querySelector('#confirm h3').textContent = existing ? 'Ton rendez-vous' : "C'est réservé !";
     el('c-ok').hidden = false; el('followups-wrap').open = false;
-    el('followups-sum').textContent = 'Voir les textos que tu vas recevoir (démo)';
+    el('followups-wrap').hidden = !SMS_ACTIF; el('followups-sum').textContent = 'Voir les textos que tu vas recevoir';
     el('c-ref').textContent = '#' + r.ref;
     el('c-text').textContent = `${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. On t'attend, ${r.name} !`;
     const start = toMin(r.time), title = `${r.service} · ${SALON.name}`;
@@ -879,7 +866,7 @@
     el('followups').innerHTML = `${sms}
       <div class="sms-when">${RETURN_WEEKS} semaines plus tard · ${shortDay(ymd(back))}</div>
       <div class="sms">Salut ${esc(r.name)} ! Ça fait ${RETURN_WEEKS} semaines depuis ta coupe 💈 On te garde une place avec ${esc(r.barberName)} ? Réserve en 30 secondes : ${SALON.site}</div>
-      <p class="sms-note">Démo : aucun texto n'est réellement envoyé. Sur le site d'un client, ils partent automatiquement.</p>`;
+      <p class="sms-note">Les textos partent automatiquement.</p>`;
   }
   el('c-manage').onclick = () => { el('manage').hidden = !el('manage').hidden; };
   async function cancelResa(r, quiet){
@@ -892,7 +879,7 @@
     el('c-ref').textContent = '#' + r.ref;
     document.querySelector('#confirm h3').textContent = 'Rendez-vous annulé';
     el('c-ok').hidden = true; renderMine();
-    el('followups-sum').textContent = 'Ce qui se passe ensuite (démo)'; el('followups-wrap').open = true;
+    el('followups-wrap').hidden = !SMS_ACTIF; el('followups-sum').textContent = 'Ce qui se passe ensuite'; el('followups-wrap').open = true;
     el('followups').innerHTML = `
       <div class="sms-when">Tout de suite, à la 1re personne sur la liste d'attente${waiting.length ? ` (${esc(waiting[0].name)})` : ''}</div>
       <div class="sms">${SALON.name} : bonne nouvelle, une place s'est libérée ${dayWord(r.date)} à ${qcTime(r.time)} avec ${esc(r.barberName)}. Elle est à toi si tu réserves dans les 15 prochaines minutes : ${SALON.site}/#reserver</div>
@@ -1083,11 +1070,13 @@
 
   function reply(q){
     const st = chatState.step;
-    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (pour la confirmation)`); return; }
+    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (au cas où YaniQ doit te joindre)`); return; }
     if (st === 'phone') {
       const d = q.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
       if (d.length !== 10) { botSay('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.'); return; }
-      chatState.phone = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`; chatState.step = 'sms';
+      chatState.phone = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`;
+      if (!SMS_ACTIF) { finishBooking(false); return; }
+      chatState.step = 'sms';
       botSay('Je t\'envoie un rappel par texto la veille ?', [{ label: 'Oui, merci', fn: () => finishBooking(true) }, { label: 'Non', fn: () => finishBooking(false) }]);
       return;
     }
