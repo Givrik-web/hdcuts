@@ -160,6 +160,7 @@
 <div class="modal" id="pw-modal">
   <form id="pw-form">
     <h2>Changer mon mot de passe</h2>
+    <p id="pw-first" class="ok" hidden>Bienvenue ! Tu utilises encore le mot de passe temporaire. Choisis le tien maintenant.</p>
     <p>Choisis un mot de passe d'au moins 8 caractères que toi seul connais.</p>
     <input type="password" id="pw-old" placeholder="Mot de passe actuel" required autocomplete="current-password">
     <input type="password" id="pw-new" placeholder="Nouveau mot de passe" required minlength="8" autocomplete="new-password">
@@ -252,8 +253,19 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     $('#err').innerHTML = '<span class="ok">Si ce courriel a un compte, un lien pour choisir un nouveau mot de passe vient d\'y être envoyé. Regarde aussi dans les courriels indésirables.</span>';
   };
   const pwModal = $('#pw-modal');
-  $('#pw-open').onclick = () => { $('#pw-form').reset(); $('#pw-err').textContent = ''; pwModal.classList.add('open'); $('#pw-old').focus(); };
+  const openPw = (first = false) => {
+    $('#pw-form').reset(); $('#pw-err').textContent = '';
+    $('#pw-first').hidden = !first; $('#pw-cancel').textContent = first ? 'Plus tard' : 'Annuler';
+    pwModal.classList.add('open'); $('#pw-old').focus();
+  };
+  $('#pw-open').onclick = () => openPw();
   $('#pw-cancel').onclick = () => pwModal.classList.remove('open');
+  // Première connexion : le mot de passe n'a jamais été changé depuis la création du compte
+  const stillTemporary = u => {
+    const i = u && u.reloadUserInfo;
+    if (!i || !i.passwordUpdatedAt || !i.createdAt) return false;
+    return Math.abs(Number(i.passwordUpdatedAt) - Number(i.createdAt)) < 2000;
+  };
   $('#pw-form').onsubmit = async e => {
     e.preventDefault(); $('#pw-err').textContent = '';
     const oldP = $('#pw-old').value, newP = $('#pw-new').value;
@@ -280,6 +292,7 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     $('#app').style.display = user ? 'block' : 'none';
     if (unsub) { unsub(); unsub = null; }
     if (user) listen();
+    if (user && !DEMO && stillTemporary(user)) openPw(true);
   });
 
   /* ---------- Son ---------- */
