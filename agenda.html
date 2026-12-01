@@ -31,6 +31,14 @@
   input:focus{outline:none;border-color:var(--gold)}
   .btn{padding:14px;border-radius:50px;border:none;background:var(--gold);color:#fff;font-weight:600;font-size:1rem}
   .err{color:var(--red);font-size:.88rem;min-height:1.2em}
+  .ok{color:var(--green);font-size:.88rem}
+  .linkbtn{background:none;border:none;color:var(--muted);font-size:.85rem;text-decoration:underline;cursor:pointer;justify-self:center;font-family:inherit}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:20px;z-index:20}
+  .modal.open{display:grid}
+  .modal form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;width:min(400px,100%);display:grid;gap:12px}
+  .modal h2{font-size:1.5rem}
+  .modal p{color:var(--muted);font-size:.88rem}
+  .modal .row2{display:flex;gap:10px;justify-content:flex-end}
 
   /* Agenda */
   .app{display:none}
@@ -121,6 +129,7 @@
     <input type="password" id="pass" placeholder="Mot de passe" required autocomplete="current-password">
     <div class="err" id="err"></div>
     <button class="btn" type="submit">Se connecter</button>
+    <button class="linkbtn" type="button" id="forgot">Mot de passe oublié ?</button>
       <a href="index.html" style="display:block;text-align:center;margin-top:14px;font-size:.85rem;color:inherit;opacity:.7">← Retour au site</a>
   </form>
 </div>
@@ -133,6 +142,7 @@
     <span class="spacer"></span>
     <button class="hbtn" id="sound">🔔 Son activé</button>
     <a class="hbtn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Voir le site</a>
+    <button class="hbtn" id="pw-open">🔑 Mot de passe</button>
     <button class="hbtn" id="logout">Déconnexion</button>
   </header>
   <main>
@@ -145,6 +155,18 @@
     <div class="day-title"><h2 id="day-name"></h2><span id="day-count"></span></div>
     <div class="list" id="list"></div>
   </main>
+</div>
+
+<div class="modal" id="pw-modal">
+  <form id="pw-form">
+    <h2>Changer mon mot de passe</h2>
+    <p>Choisis un mot de passe d'au moins 8 caractères que toi seul connais.</p>
+    <input type="password" id="pw-old" placeholder="Mot de passe actuel" required autocomplete="current-password">
+    <input type="password" id="pw-new" placeholder="Nouveau mot de passe" required minlength="8" autocomplete="new-password">
+    <input type="password" id="pw-new2" placeholder="Nouveau mot de passe (encore)" required minlength="8" autocomplete="new-password">
+    <div class="err" id="pw-err"></div>
+    <div class="row2"><button class="hbtn" type="button" id="pw-cancel">Annuler</button><button class="btn" type="submit" style="padding:11px 22px">Enregistrer</button></div>
+  </form>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -163,11 +185,13 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
 };
   const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
   let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch,
-      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut;
+      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+      sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider;
   if (!DEMO) {
     ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"));
     ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
-    ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
+    ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
+       sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
   } else {
     // Mode démo : les rendez-vous viennent de ce navigateur (localStorage), aucune vraie connexion
     const KEY = 'hd-resas', read = () => JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -178,6 +202,8 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     doc = (db, col, id) => ({ col, id });
     signInWithEmailAndPassword = async () => { sessionStorage.setItem('hd-in', '1'); authCb && authCb({}); };
     signOut = async () => { sessionStorage.removeItem('hd-in'); authCb && authCb(null); };
+    sendPasswordResetEmail = updatePassword = reauthenticateWithCredential = async () => {};
+    EmailAuthProvider = { credential: () => ({}) };
     onAuthStateChanged = (a, cb) => { authCb = cb; setTimeout(() => cb(sessionStorage.getItem('hd-in') ? {} : null)); };
     onSnapshot = (q, cb) => {
       let prev = null;
@@ -217,6 +243,37 @@ function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5
     catch { $('#err').textContent = 'Courriel ou mot de passe incorrect.'; }
   };
   $('#logout').onclick = () => signOut(auth);
+
+  /* ---------- Mot de passe ---------- */
+  $('#forgot').onclick = async () => {
+    const email = $('#email').value.trim();
+    if (!email) { $('#err').textContent = 'Écris ton courriel ci-dessus, puis clique sur « Mot de passe oublié ? ».'; return; }
+    try { await sendPasswordResetEmail(auth, email); } catch (e) { console.error(e); }
+    $('#err').innerHTML = '<span class="ok">Si ce courriel a un compte, un lien pour choisir un nouveau mot de passe vient d\'y être envoyé. Regarde aussi dans les courriels indésirables.</span>';
+  };
+  const pwModal = $('#pw-modal');
+  $('#pw-open').onclick = () => { $('#pw-form').reset(); $('#pw-err').textContent = ''; pwModal.classList.add('open'); $('#pw-old').focus(); };
+  $('#pw-cancel').onclick = () => pwModal.classList.remove('open');
+  $('#pw-form').onsubmit = async e => {
+    e.preventDefault(); $('#pw-err').textContent = '';
+    const oldP = $('#pw-old').value, newP = $('#pw-new').value;
+    if (newP !== $('#pw-new2').value) { $('#pw-err').textContent = 'Les deux nouveaux mots de passe ne sont pas pareils.'; return; }
+    if (newP.length < 8) { $('#pw-err').textContent = 'Au moins 8 caractères.'; return; }
+    if (newP === oldP) { $('#pw-err').textContent = 'Le nouveau mot de passe doit être différent.'; return; }
+    try {
+      const u = auth.currentUser;
+      if (!DEMO) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, oldP));
+      await updatePassword(u, newP);
+      pwModal.classList.remove('open');
+      toast('Mot de passe changé. Utilise le nouveau à ta prochaine connexion.');
+    } catch (err) {
+      console.error(err);
+      $('#pw-err').textContent = /wrong-password|invalid-credential/.test(err.code || '') ? 'Mot de passe actuel incorrect.'
+        : /weak-password/.test(err.code || '') ? 'Mot de passe trop faible. Essaie-en un plus long.'
+        : /too-many-requests/.test(err.code || '') ? 'Trop d\'essais. Réessaie dans quelques minutes.'
+        : 'Impossible de changer le mot de passe. Réessaie.';
+    }
+  };
   let unsub = null;
   onAuthStateChanged(auth, user => {
     $('#login').style.display = user ? 'none' : 'grid';
