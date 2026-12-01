@@ -350,7 +350,8 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
     unsub = onSnapshot(q, snap => {
       $('#live').classList.remove('off'); $('#live span').textContent = T('En direct', 'Live');
       added = first ? [] : snap.docChanges().filter(c => c.type === 'added').map(c => c.doc.id);
-      resas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // Les rendez-vous annulés ou déplacés par le client ne s'affichent plus
+      resas = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status !== 'annulee');
       render();
       if (added.length) {
         beep();
