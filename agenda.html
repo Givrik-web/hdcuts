@@ -41,6 +41,17 @@
   .modal h2{font-size:1.5rem}
   .modal p{color:var(--muted);font-size:.88rem}
   .modal .row2{display:flex;gap:10px;justify-content:flex-end}
+  .modal select{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem;width:100%}
+  .modal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal label.lb{font-size:.78rem;color:var(--muted);margin-bottom:-6px}
+  .modal .chk{display:flex;gap:10px;align-items:center;font-size:.92rem;color:var(--text);cursor:pointer}
+  .modal .chk input{width:20px;height:20px;accent-color:var(--gold)}
+  .modal input[type=date]{color-scheme:dark}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin:-2px 0 16px}
+  .tbtn{padding:10px 16px;border-radius:50px;border:1px solid var(--gold);background:rgba(227,32,47,.12);color:var(--text);font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .tbtn.alt{border-color:var(--line);background:transparent}
+  .rdv.bloc{border-left-color:var(--muted);background:repeating-linear-gradient(135deg,var(--card) 0 12px,rgba(154,166,200,.07) 12px 24px)}
+  .rdv.bloc .who b{color:var(--muted)}
 
   /* Agenda */
   .app{display:none}
@@ -165,6 +176,7 @@
     </div>
     <div class="days" id="days"></div>
     <div class="day-title"><h2 id="day-name"></h2><span id="day-count"></span></div>
+    <div class="tools"><button class="tbtn" id="add-open" type="button">+ Ajouter un rendez-vous</button><button class="tbtn alt" id="block-open" type="button">⛔ Bloquer du temps</button></div>
     <div class="list" id="list"></div>
   </main>
 </div>
@@ -181,6 +193,9 @@
     <div class="row2"><button class="hbtn" type="button" id="pw-cancel">Annuler</button><button class="btn" type="submit" style="padding:11px 22px">Enregistrer</button></div>
   </form>
 </div>
+
+<div class="modal" id="add-modal"></div>
+<div class="modal" id="block-modal"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -216,12 +231,12 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
   appId: "1:1015596063154:web:b7273d10e3fa00aceb2cab"
 };
   const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
-  let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch,
+  let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch, serverTimestamp,
       getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
       sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider;
   if (!DEMO) {
     ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"));
-    ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
+    ({ getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"));
     ({ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
        sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"));
   } else {
@@ -253,7 +268,8 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
       return () => window.removeEventListener('storage', h);
     };
     updateDoc = async (ref, data) => save(read().map(r => r.id === ref.id ? { ...r, ...data } : r));
-    writeBatch = () => { const del = []; return { delete: ref => { if (ref.col === 'reservations') del.push(ref.id); }, commit: async () => save(read().filter(r => !del.includes(r.id))) }; };
+    serverTimestamp = () => Date.now();
+    writeBatch = () => { const del = [], add = []; return { delete: ref => { if (ref.col === 'reservations') del.push(ref.id); }, set: (ref, data) => { if (ref.col === 'reservations') add.push({ id: ref.id, ...data }); }, commit: async () => save(read().filter(r => !del.includes(r.id)).concat(add)) }; };
   }
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -265,6 +281,7 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
   const JOURS = EN ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   // Même liste que sur le site client (index.html)
   // Mêmes horaires que sur le site (index.html)
+  const BLOCK = 'Plage bloquée', isBlock = r => r.service === BLOCK;   // une plage bloquée est une « réservation » spéciale
   const SCHEDULE = {0:null,1:null,2:[9,21],3:[9,21],4:[9,21],5:[9,21],6:[9,21]};
   if (DEMO) document.getElementById('demo-note').hidden = false;
 
@@ -371,17 +388,17 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
     draw(today);
   }
   function draw(today){
-    const active = r => r.status !== 'absent';
+    const active = r => r.status !== 'absent' && !isBlock(r);
     // Statistiques
     const todays = resas.filter(r => r.date === today && active(r));
     $('#s-today').textContent = todays.length;
     $('#s-money').textContent = money(todays.reduce((s, r) => s + Number(r.price || 0), 0));
-    $('#s-week').textContent = resas.filter(r => r.status === 'confirmee').length;
+    $('#s-week').textContent = resas.filter(r => r.status === 'confirmee' && !isBlock(r)).length;
 
     // Barre des 14 jours
     const days = Array.from({length: 14}, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
     $('#days').innerHTML = days.map((d, i) => {
-      const key = ymd(d), n = resas.filter(r => r.date === key && r.status === 'confirmee').length;
+      const key = ymd(d), n = resas.filter(r => r.date === key && r.status === 'confirmee' && !isBlock(r)).length;
       return `<button class="day${key === selected ? ' on' : ''}" data-date="${key}" ${SCHEDULE[d.getDay()] ? '' : 'style="opacity:.35"'}>
         <small>${i === 0 ? T('Auj.', 'Today') : i === 1 ? T('Dem.', 'Tmrw') : JOURS[d.getDay()]}</small><b>${d.getDate()}</b>${n ? `<span class="n">${n}</span>` : ''}</button>`;
     }).join('');
@@ -394,10 +411,16 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
       ? `${list.filter(active).length} ${T('rendez-vous', list.filter(active).length === 1 ? 'appointment' : 'appointments')} · ${qcT(String(SCHEDULE[sd.getDay()][0]).padStart(2,'0') + ':00')} – ${qcT(SCHEDULE[sd.getDay()][1] + ':00')}`
       : T('Fermé', 'Closed');
     const nowT = `${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}`;
-    const next = selected === today ? list.find(r => r.status === 'confirmee' && r.time >= nowT) : null;
+    const next = selected === today ? list.find(r => r.status === 'confirmee' && !isBlock(r) && r.time >= nowT) : null;
 
+    const timeHtml = t => EN ? esc(qcT(t)).replace(/ (am|pm)$/, '<span class="ap">$1</span>') : esc(qcT(t));
     $('#list').innerHTML = list.length ? list.map(r => {
       const end = (() => { const m = Number(r.time.slice(0,2)) * 60 + Number(r.time.slice(3)) + Number(r.duration || 30); return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; })();
+      if (isBlock(r)) return `<article class="rdv bloc">
+        <div class="time">${timeHtml(r.time)}<small>→ ${qcT(end)}</small></div>
+        <div class="who"><b>⛔ ${T('Bloqué', 'Blocked')}</b><span class="svc">${esc(r.name) || T('Personne ne peut réserver pendant ce temps.', 'Nobody can book during this time.')}</span></div>
+        <div class="actions"><button class="act del" data-del="${r.id}" data-label="${T('Débloquer', 'Unblock')}">${T('Débloquer', 'Unblock')}</button></div>
+      </article>`;
       const badge = r.status === 'terminee' ? `<span class="badge terminee">${T('Terminé', 'Done')}</span>`
                   : r.status === 'absent' ? `<span class="badge absent">${T('Absent', 'No-show')}</span>`
                   : next && next.id === r.id ? `<span class="badge next">${T('Prochain', 'Next')}</span>` : '';
@@ -436,7 +459,7 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
     if (d) {
       if (!d.classList.contains('sure')) {
         d.classList.add('sure'); d.textContent = T('Confirmer ?', 'Confirm?');
-        setTimeout(() => { d.classList.remove('sure'); d.textContent = T('Annuler', 'Cancel'); }, 3000);
+        setTimeout(() => { d.classList.remove('sure'); d.textContent = d.dataset.label || T('Annuler', 'Cancel'); }, 3000);
         return;
       }
       const r = resas.find(x => x.id === d.dataset.del);
@@ -445,12 +468,106 @@ const svcLabel = n => EN ? (SVC_EN[n] || n) : n;
         batch.delete(doc(db, 'reservations', r.id));
         (r.slots || [r.time]).forEach(t => batch.delete(doc(db, 'busy', r.barber ? `${r.date}_${r.barber}_${t}` : `${r.date}_${t}`)));
         await batch.commit();
-        toast(T('Rendez-vous annulé, le créneau est de nouveau libre.', 'Appointment cancelled, the time slot is free again.'));
+        toast(isBlock(r) ? T('Plage débloquée : on peut de nouveau réserver.', 'Time unblocked: clients can book again.') : T('Rendez-vous annulé, le créneau est de nouveau libre.', 'Appointment cancelled, the time slot is free again.'));
       } catch (err) { console.error(err); toast(T('Erreur : annulation impossible.', 'Error: could not cancel.')); }
     }
   });
 
   setInterval(() => { added = []; if (resas.length) render(); }, 60000);
+
+  /* ---------- Ajouter un rendez-vous / bloquer du temps ----------
+     Les deux créent une réservation + ses heures prises (busy) : le site ne les offre plus. */
+  const BARBER_ID = 'yaniq', BARBER_NAME = 'YaniQ', STEP = 15;
+  const SERVICES = [['Coupe classique',30,30],['Dégradé & taper',35,40],['Contours & designs',15,15],['Taille de barbe',20,20],['YaniQ Signature',50,70],['Teinture / coloration',60,60]];
+  const toMin = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3));
+  const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+  const timeOpts = (from, to, sel) => { let o = ''; for (let m = from; m <= to; m += STEP) o += `<option value="${hhmm(m)}"${hhmm(m) === sel ? ' selected' : ''}>${qcT(hhmm(m))}</option>`; return o; };
+  const hoursOf = date => SCHEDULE[new Date(date + 'T00:00').getDay()] || [9, 21];
+  // Heures déjà prises ce jour-là (tous les rendez-vous non annulés, plages bloquées comprises)
+  const takenOn = date => { const m = new Map(); resas.filter(r => r.date === date).forEach(r => (r.slots || []).forEach(x => m.set(x, r))); return m; };
+  async function createEntry({ name, phone, service, price, dur, date, time, slots }){
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join('');
+    const id = `${date}_${BARBER_ID}_${time}_${key}`, batch = writeBatch(db);
+    batch.set(doc(db, 'reservations', id), { barber: BARBER_ID, barberName: BARBER_NAME, ref: service === BLOCK ? 'BLOC' : Math.random().toString(36).slice(2, 6).toUpperCase(),
+      name, phone, service, price, duration: dur, date, time, slots, status: 'confirmee', createdAt: serverTimestamp() });
+    slots.forEach(x => batch.set(doc(db, 'busy', `${date}_${BARBER_ID}_${x}`), { date, barber: BARBER_ID, res: id }));
+    await batch.commit();
+  }
+  $('#add-open').textContent = T('+ Ajouter un rendez-vous', '+ Add an appointment');
+  $('#block-open').textContent = T('⛔ Bloquer du temps', '⛔ Block time');
+  const closeModals = () => document.querySelectorAll('#add-modal,#block-modal').forEach(m => m.classList.remove('open'));
+  document.addEventListener('click', e => { if (e.target.matches('[data-close]') || e.target.matches('#add-modal,#block-modal')) closeModals(); });
+  const dateMin = ymd(new Date());
+
+  // + Ajouter un rendez-vous
+  $('#add-open').onclick = () => {
+    const [o] = hoursOf(selected);
+    $('#add-modal').innerHTML = `<form id="add-form" novalidate>
+      <h2>${T('Ajouter un rendez-vous', 'Add an appointment')}</h2>
+      <p>${T("Pour un client qui a réservé par texto, par téléphone ou en personne. Cette heure ne sera plus offerte sur le site.", 'For a client who booked by text, phone or in person. This time will no longer be offered on the website.')}</p>
+      <input id="add-name" placeholder="${T('Nom du client', 'Client name')}" maxlength="60" autocomplete="off">
+      <input id="add-phone" type="tel" inputmode="tel" placeholder="${T('Cellulaire (facultatif)', 'Cell phone (optional)')}" maxlength="20" autocomplete="off">
+      <select id="add-svc">${SERVICES.map(([n, p, d], i) => `<option value="${i}">${esc(svcLabel(n))} · ${money(p)} · ${d} min</option>`).join('')}</select>
+      <div class="two"><div style="display:grid;gap:6px"><label class="lb" for="add-date">${T('Jour', 'Day')}</label><input type="date" id="add-date" min="${dateMin}" value="${selected}"></div>
+      <div style="display:grid;gap:6px"><label class="lb" for="add-time">${T('Heure', 'Time')}</label><select id="add-time">${timeOpts(7 * 60, 21 * 60 + 45, hhmm(o * 60))}</select></div></div>
+      <div class="err" id="add-err"></div>
+      <div class="row2"><button class="hbtn" type="button" data-close>${T('Annuler', 'Cancel')}</button><button class="btn" type="submit" style="padding:11px 22px">${T('Ajouter', 'Add')}</button></div>
+    </form>`;
+    $('#add-modal').classList.add('open'); $('#add-name').focus();
+    $('#add-form').onsubmit = async e => {
+      e.preventDefault(); const err = $('#add-err'); err.textContent = '';
+      const name = $('#add-name').value.trim(), phone = $('#add-phone').value.trim(), date = $('#add-date').value, time = $('#add-time').value;
+      const [svc, price, dur] = SERVICES[Number($('#add-svc').value)];
+      if (!name) { err.textContent = T('Écris le nom du client.', "Enter the client's name."); return; }
+      if (!date || date < dateMin) { err.textContent = T("Choisis un jour à partir d'aujourd'hui.", 'Pick a day from today on.'); return; }
+      const slots = Array.from({ length: Math.ceil(dur / STEP) }, (_, i) => hhmm(toMin(time) + i * STEP));
+      const clash = slots.map(x => takenOn(date).get(x)).find(Boolean);
+      if (clash) { err.textContent = isBlock(clash) ? T('Cette heure est bloquée. Débloque-la d\'abord.', 'This time is blocked. Unblock it first.')
+        : T(`Cette heure chevauche le rendez-vous de ${clash.name} à ${qcT(clash.time)}.`, `This time overlaps ${clash.name}'s appointment at ${qcT(clash.time)}.`); return; }
+      const btn = e.submitter || $('#add-form .btn'); btn.disabled = true;
+      try {
+        await createEntry({ name: name.slice(0, 60), phone: phone.slice(0, 20), service: svc, price, dur, date, time, slots });
+        closeModals(); selected = date; render();
+        toast(T(`Rendez-vous ajouté : ${name}, ${qcT(time)}.`, `Appointment added: ${name}, ${qcT(time)}.`));
+      } catch (ex) { console.error(ex); err.textContent = T('Impossible d\'ajouter : cette heure vient peut-être d\'être prise sur le site. Choisis-en une autre.', "Couldn't add it: this time may have just been booked on the website. Pick another one."); btn.disabled = false; }
+    };
+  };
+
+  // ⛔ Bloquer du temps (une plage ou toute la journée)
+  $('#block-open').onclick = () => {
+    const [o, c] = hoursOf(selected);
+    $('#block-modal').innerHTML = `<form id="block-form" novalidate>
+      <h2>${T('Bloquer du temps', 'Block time')}</h2>
+      <p>${T('Personne ne pourra réserver pendant ce temps sur le site. Les rendez-vous déjà pris restent.', 'Nobody will be able to book this time on the website. Appointments already booked stay.')}</p>
+      <div style="display:grid;gap:6px"><label class="lb" for="blk-date">${T('Jour', 'Day')}</label><input type="date" id="blk-date" min="${dateMin}" value="${selected}"></div>
+      <label class="chk"><input type="checkbox" id="blk-day"> ${T('Toute la journée (congé)', 'The whole day (day off)')}</label>
+      <div class="two" id="blk-hours"><div style="display:grid;gap:6px"><label class="lb" for="blk-from">${T('De', 'From')}</label><select id="blk-from">${timeOpts(7 * 60, 21 * 60 + 45, hhmm(12 * 60))}</select></div>
+      <div style="display:grid;gap:6px"><label class="lb" for="blk-to">${T('À', 'To')}</label><select id="blk-to">${timeOpts(7 * 60 + 15, 22 * 60, hhmm(13 * 60))}</select></div></div>
+      <input id="blk-note" placeholder="${T('Raison (facultatif) : pause, rendez-vous perso…', 'Reason (optional): break, personal appointment…')}" maxlength="40" autocomplete="off">
+      <div class="err" id="blk-err"></div>
+      <div class="row2"><button class="hbtn" type="button" data-close>${T('Annuler', 'Cancel')}</button><button class="btn" type="submit" style="padding:11px 22px">${T('Bloquer', 'Block')}</button></div>
+    </form>`;
+    $('#block-modal').classList.add('open');
+    $('#blk-day').onchange = () => { $('#blk-hours').style.display = $('#blk-day').checked ? 'none' : ''; };
+    $('#block-form').onsubmit = async e => {
+      e.preventDefault(); const err = $('#blk-err'); err.textContent = '';
+      const date = $('#blk-date').value;
+      if (!date || date < dateMin) { err.textContent = T("Choisis un jour à partir d'aujourd'hui.", 'Pick a day from today on.'); return; }
+      const whole = $('#blk-day').checked, [ho, hc] = hoursOf(date);
+      const from = whole ? ho * 60 : toMin($('#blk-from').value), to = whole ? hc * 60 : toMin($('#blk-to').value);
+      if (to <= from) { err.textContent = T("L'heure de fin doit être après l'heure de début.", 'The end time must be after the start time.'); return; }
+      const taken = takenOn(date), slots = [];
+      for (let m = from; m < to; m += STEP) if (!taken.has(hhmm(m))) slots.push(hhmm(m));
+      if (!slots.length) { err.textContent = T('Tout ce temps est déjà pris ou bloqué.', 'All of this time is already booked or blocked.'); return; }
+      const note = $('#blk-note').value.trim().slice(0, 40) || (whole ? T('Congé', 'Day off') : '');
+      const btn = e.submitter || $('#block-form .btn'); btn.disabled = true;
+      try {
+        await createEntry({ name: note, phone: '', service: BLOCK, price: 0, dur: to - toMin(slots[0]), date, time: slots[0], slots });
+        closeModals(); selected = date; render();
+        toast(whole ? T('Journée bloquée : personne ne peut réserver ce jour-là.', 'Day blocked: nobody can book that day.') : T(`Bloqué de ${qcT(hhmm(from))} à ${qcT(hhmm(to))}.`, `Blocked from ${qcT(hhmm(from))} to ${qcT(hhmm(to))}.`));
+      } catch (ex) { console.error(ex); err.textContent = T('Impossible de bloquer : une de ces heures vient peut-être d\'être prise sur le site. Réessaie.', "Couldn't block: one of these times may have just been booked on the website. Try again."); btn.disabled = false; }
+    };
+  };
 
   function toast(t){
     const el = $('#toast'); el.textContent = t; el.classList.add('show');

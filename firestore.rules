@@ -37,7 +37,7 @@ service cloud.firestore {
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
         && request.resource.data.date is string && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
         && request.resource.data.time is string && request.resource.data.time.matches('^\\d{2}:\\d{2}$')
-        && request.resource.data.slots is list && request.resource.data.slots.size() <= 12
+        && request.resource.data.slots is list && (request.resource.data.slots.size() <= 12 || isAdmin())   // l'agenda peut bloquer une journée entière
         && request.resource.data.createdAt == request.time;
 
       // Annulation par le client (il connaît l'identifiant secret) ; l'agenda peut tout modifier
