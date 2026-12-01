@@ -18,14 +18,23 @@
   h2{font-size:1.1rem;margin:0 0 8px;color:var(--accent)}
   p,ul{margin:0 0 8px} ul{padding-left:20px} li{margin-bottom:4px}
   footer{color:var(--muted);font-size:.85rem;margin-top:26px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .top .back{margin:0}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--ink);font:600 .78rem system-ui,sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:50px;cursor:pointer}
 </style>
+<script>
+  window.LANG = (() => { let l = null; try { l = localStorage.getItem('hd-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') { const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; l = /^fr/i.test(p) ? 'fr' : 'en'; }
+    return l; })();
+  document.documentElement.lang = window.LANG;
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
-  <a class="back" href="./">← Retour au site</a>
+  <div class="top"><a class="back" href="./">← Retour au site</a><button type="button" class="lang" id="lang-toggle">EN</button></div>
   <h1>Politique de confidentialité</h1>
   <p class="date">HDCUTS Barbershop · Dernière mise à jour : 27 novembre 2026</p>
 
@@ -43,7 +52,7 @@
 
   <section><h2>4. Où ils sont conservés</h2>
     <p>Les renseignements sont conservés dans une base de données sécurisée de Google Firebase (Google Cloud), avec un accès limité aux personnes autorisées. Ces serveurs peuvent être situés à l'extérieur du Québec. Le site est hébergé par GitHub Pages.</p>
-    <p>Le site enregistre aussi quelques préférences dans votre navigateur (stockage local) pour fonctionner. Vous pouvez les effacer à tout moment dans les réglages de votre navigateur.</p>
+    <p>Le site enregistre aussi quelques préférences dans votre navigateur (stockage local) pour fonctionner, comme votre langue. Vous pouvez les effacer à tout moment dans les réglages de votre navigateur.</p>
     <p>L'assistant de clavardage répond directement dans votre navigateur : vos questions ne sont pas enregistrées.</p>
   </section>
 
@@ -60,5 +69,47 @@
 
   <footer>En utilisant ce site, vous acceptez cette politique. Nous pouvons la modifier ; la date en haut de la page indique la dernière mise à jour.</footer>
 </main>
+<template id="en-main">
+  <div class="top"><a class="back" href="./">← Back to the site</a><button type="button" class="lang" id="lang-toggle">FR</button></div>
+  <h1>Privacy policy</h1>
+  <p class="date">HDCUTS Barbershop · Last updated: November 27, 2026</p>
+
+  <section><h2>1. Who we are</h2><p>This site belongs to <b>HDCUTS Barbershop</b> (860 rue Sauvé Est, Montreal, QC). It was designed and is hosted by <a href="https://givrik.com">Givrik</a>, which acts as a service provider for HDCUTS Barbershop.</p></section>
+
+  <section><h2>2. Information we collect</h2>
+    <p>We only collect what you enter yourself in the form:</p>
+    <ul><li>your name and phone number</li><li>the service you chose, and the date and time of your appointment</li></ul>
+    <p>We collect no banking information. The site uses no advertising cookies or tracking tools.</p>
+  </section>
+
+  <section><h2>3. Why we use it</h2>
+    <p>This information is used only to manage your appointment, reach you if needed (delay, change, cancellation) and prevent double bookings. It is never sold, rented or used for advertising.</p>
+  </section>
+
+  <section><h2>4. Where it is stored</h2>
+    <p>The information is stored in a secure Google Firebase database (Google Cloud), with access limited to authorized people. These servers may be located outside Quebec. The site is hosted by GitHub Pages.</p>
+    <p>The site also saves a few preferences in your browser (local storage) to work, such as your language. You can clear them at any time in your browser settings.</p>
+    <p>The chat assistant answers directly in your browser: your questions are not saved.</p>
+  </section>
+
+  <section><h2>5. How long we keep it</h2>
+    <p>Your information is kept for 12 months after the appointment date, then deleted.</p>
+  </section>
+
+  <section><h2>6. Your rights</h2>
+    <p>You can ask to access, correct or delete your information, or withdraw your consent, by contacting the person in charge below. We reply within 30 days.</p>
+    <p>If you are not satisfied with our answer, you can file a complaint with the <a href="https://www.cai.gouv.qc.ca/english/" target="_blank" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+  </section>
+
+  <section><h2>7. Person in charge of protecting personal information</h2><p><b>YaniQ Yahya, owner of HDCUTS Barbershop</b><br>Phone: 438 308-0407</p></section>
+
+  <footer>By using this site, you accept this policy. We may change it; the date at the top of the page shows the last update.</footer>
+</template>
+<script>
+  if (window.LANG === 'en') { document.querySelector('main').innerHTML = document.getElementById('en-main').innerHTML; document.title = 'Privacy policy — HDCUTS Barbershop'; }
+  const lb = document.getElementById('lang-toggle');
+  lb.setAttribute('aria-label', window.LANG === 'en' ? 'Voir en français' : 'View in English');
+  lb.onclick = () => { try { localStorage.setItem('hd-lang', window.LANG === 'en' ? 'fr' : 'en'); } catch (e) {} location.reload(); };
+</script>
 </body>
 </html>

@@ -15,6 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hdcuts.givrik.com/og.jpg">
+<script>
+  /* Langue : choix mémorisé, sinon langue du navigateur (français si elle commence par fr, sinon anglais) */
+  window.LANG = (() => { let l = null; try { l = localStorage.getItem('hd-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') { const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; l = /^fr/i.test(p) ? 'fr' : 'en'; }
+    return l; })();
+  document.documentElement.lang = window.LANG;
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,6 +66,8 @@
   .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(227,32,47,.4);background:var(--red2)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .btn.ghost:hover{border-color:var(--blue2);box-shadow:none;background:transparent}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--text);font:600 .78rem 'Inter',sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:50px;cursor:pointer;min-height:36px;transition:border-color .25s;margin-left:10px}
+  .lang:hover{border-color:var(--red)}
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
 
   /* HERO */
@@ -340,6 +349,7 @@
       <a href="#reserver">Contact</a>
     </div>
     <a href="#reserver" class="btn">Réserver</a>
+    <button type="button" class="lang" id="lang-toggle" aria-label="View the site in English">EN</button>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </nav>
@@ -533,17 +543,37 @@
 </div>
 
 <script>
+  /* Français / anglais : les textes fixes sont traduits ici; les textes calculés passent par T(fr, en) */
+  const EN = window.LANG === 'en', T = (fr, en) => EN ? en : fr;
+  (() => {
+    const STATIC = {"Services": "Services", "Galerie": "Gallery", "Réseaux": "Social", "Contact": "Contact", "Réserver": "Book", "par YaniQ Yahya": "by YaniQ Yahya", "Sur rendez-vous": "By appointment", "Ton dégradé,": "Your fade,", "signé": "signed", "YaniQ.": "YaniQ.", "Coupes classiques, dégradés et taper, contours et designs, taille de barbe. Rue Sauvé à Montréal, sur rendez-vous, sans attente.": "Classic cuts, fades and tapers, line-ups and designs, beard trims. On rue Sauvé in Montreal, by appointment, no waiting.", "Réserver ma place": "Book my spot", "Voir les services": "See services", "✂️ Un seul barbier : toujours YaniQ": "✂️ One barber: always YaniQ", "📅 Réservation 24 h/24": "📅 Book 24/7", "⏱️ Sans attente": "⏱️ No waiting", "Coupes classiques": "Classic cuts", "Dégradés": "Fades", "Taper": "Taper", "Contours": "Line-ups", "Designs": "Designs", "Taille de barbe": "Beard trim", "Nos services": "Our services", "Propre. Net.": "Clean. Sharp.", "À chaque fois.": "Every time.", "Le travail": "The work", "parle pour moi.": "speaks for itself.", "Sur la chaise": "In the chair", "Le souci du détail": "Attention to detail", "Tresses": "Braids", "Styles offerts": "Styles offered", "L'ambiance HD Cutz": "The HD Cutz vibe", "Barbe et contours": "Beard and line-up", "Ta place t'attend": "Your seat is waiting", "Réserver →": "Book →", "Voir plus sur Instagram @hdcuts4life": "See more on Instagram @hdcuts4life", "Suis-moi": "Follow me", "Les dernières coupes,": "The latest cuts,", "en direct.": "live.", "Réservation": "Booking", "Ta place": "Your seat", "t'attend.": "is waiting.", "Adresse": "Address", "Téléphone": "Phone", "Horaires": "Hours", "Afficher la carte": "Show the map", "La carte Google se charge seulement si tu cliques.": "The Google map only loads if you click.", "Itinéraire": "Directions", "Ton service": "Your service", "Le jour et l'heure": "Day and time", "Choisis d'abord ton service.": "Pick your service first.", "Tes coordonnées": "Your details", "Nom": "Name", "Cellulaire": "Cell phone", "Confirmer la réservation": "Confirm booking", "Vos coordonnées servent seulement à gérer votre rendez-vous.": "Your details are only used to manage your appointment.", "Politique de confidentialité": "Privacy policy", "C'est réservé !": "You're booked!", "✓ Enregistrée dans l'agenda du salon": "✓ Saved in the shop's calendar", "Ajouter à mon calendrier": "Add to my calendar", "Calendrier iPhone / Outlook": "iPhone / Outlook calendar", "Annuler ou déplacer": "Cancel or reschedule", "Tu ne peux plus venir ? Libère ta place : quelqu'un sur la liste d'attente pourra la prendre.": "Can't make it? Free up your spot so someone else can take it.", "Déplacer": "Reschedule", "Annuler le rendez-vous": "Cancel appointment", "Voir les textos que tu vas recevoir": "See the texts you'll receive", "Terminé": "Done", "Prendre un autre rendez-vous": "Book another appointment", "Espace barbier": "Barber area", "Site par": "Site by", "Confidentialité": "Privacy", "Assistant HDCUTS": "HDCUTS assistant", "● En ligne": "● Online", "🕒 Horaires": "🕒 Hours", "💰 Prix": "💰 Prices", "📍 Adresse": "📍 Address", "📅 Réserver": "📅 Book"};
+    const ATTR = {"Logo HD Cutz": "HD Cutz logo", "HD Cutz — HDCUTS Barbershop": "HD Cutz — HDCUTS Barbershop", "Coupe en cours devant la bannière HD Cutz": "Haircut in progress in front of the HD Cutz banner", "Barbier concentré, bannière HD Cutz en arrière-plan": "Focused barber, HD Cutz banner in the background", "Tresses et contour net pendant la coiffure": "Braids and a clean line-up during styling", "Neuf styles de coupes : waves, dégradés, mohawk, tresses": "Nine haircut styles: waves, fades, mohawk, braids", "Barbier et client tout sourire chez HD Cutz": "Barber and client all smiles at HD Cutz", "Client à la barbe taillée pendant sa coupe": "Client with a trimmed beard during his cut", "Afficher la carte de localisation": "Show the location map", "Ouvrir le chat": "Open the chat", "Fermer": "Close", "Envoyer": "Send", "Ton nom": "Your name", "Pose ta question…": "Ask your question…"};
+    const META = {"title": "HDCUTS Barbershop — YaniQ Yahya · Montreal", "desc": "HDCUTS Barbershop by YaniQ Yahya, on rue Sauvé in Montreal: classic cuts, fades and tapers, line-ups and designs, beard trims, hair colour. Book online."};
+    const btn = document.getElementById('lang-toggle');
+    btn.textContent = EN ? 'FR' : 'EN';
+    btn.setAttribute('aria-label', EN ? 'Voir le site en français' : 'View the site in English');
+    btn.onclick = () => { try { localStorage.setItem('hd-lang', EN ? 'fr' : 'en'); } catch (e) {} location.reload(); };
+    if (!EN) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), todo = [];
+    while (w.nextNode()) { const n = w.currentNode, k = n.nodeValue.trim(); if (k && STATIC[k] !== undefined && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) todo.push(n); }
+    todo.forEach(n => { const k = n.nodeValue.trim(); n.nodeValue = n.nodeValue.replace(k, STATIC[k]); });
+    document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach(e => ['alt','aria-label','placeholder'].forEach(a => { const v = e.getAttribute(a); if (v && ATTR[v]) e.setAttribute(a, ATTR[v]); }));
+    document.title = META.title;
+    document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(m => m.setAttribute('content', META.desc));
+  })();
+
   /* =========================================================
      INFOS DU SALON : tout se change ici
      ========================================================= */
   const BARBER = { id:'yaniq', name:'YaniQ' };
   const SERVICES = [
-    { id:'classique', icon:'✂️', name:'Coupe classique',   desc:'Coupe à la tondeuse et aux ciseaux, finition propre.',        price:30, dur:30 },
-    { id:'degrade',   icon:'⚡', name:'Dégradé & taper',    desc:'Dégradé à blanc ou taper, transition nette et précise.',      price:35, dur:40 },
-    { id:'design',    icon:'🎯', name:'Contours & designs', desc:'Lignes, contours au rasoir et designs sur mesure.',          price:15, dur:15 },
-    { id:'barbe',     icon:'🧔', name:'Taille de barbe',    desc:'Taille, contours et ligne de barbe bien définie.',            price:20, dur:20 },
-    { id:'combo',     icon:'👑', name:'YaniQ Signature',    desc:'Le combo complet : dégradé, barbe et soins du visage.', combo:true, price:50, dur:70 },
-    { id:'couleur',   icon:'🎨', name:'Teinture / coloration', desc:'Coloration permanente, couleur au choix.',                 price:60, dur:60 }
+    // name : nom en français (enregistré dans l'agenda) · en / descEn : textes affichés en anglais
+    { id:'classique', icon:'✂️', name:'Coupe classique',   desc:'Coupe à la tondeuse et aux ciseaux, finition propre.',        price:30, dur:30, en:'Classic cut',        descEn:'Clipper and scissor cut, clean finish.' },
+    { id:'degrade',   icon:'⚡', name:'Dégradé & taper',    desc:'Dégradé à blanc ou taper, transition nette et précise.',      price:35, dur:40, en:'Fade & taper',       descEn:'Skin fade or taper, sharp and precise blend.' },
+    { id:'design',    icon:'🎯', name:'Contours & designs', desc:'Lignes, contours au rasoir et designs sur mesure.',          price:15, dur:15, en:'Line-up & designs',  descEn:'Lines, razor line-ups and custom designs.' },
+    { id:'barbe',     icon:'🧔', name:'Taille de barbe',    desc:'Taille, contours et ligne de barbe bien définie.',            price:20, dur:20, en:'Beard trim',         descEn:'Trim, shape-up and a well-defined beard line.' },
+    { id:'combo',     icon:'👑', name:'YaniQ Signature',    desc:'Le combo complet : dégradé, barbe et soins du visage.', combo:true, price:50, dur:70, en:'YaniQ Signature', descEn:'The full combo: fade, beard and facial care.' },
+    { id:'couleur',   icon:'🎨', name:'Teinture / coloration', desc:'Coloration permanente, couleur au choix.',                 price:60, dur:60, en:'Hair dye / colour',  descEn:'Permanent hair colour, any colour you like.' }
   ];
   // 0 = dimanche … 6 = samedi ; null = fermé ; [ouverture, fermeture] en heures
   const schedule = {0:null, 1:null, 2:[9,21], 3:[9,21], 4:[9,21], 5:[9,21], 6:[9,21]};
@@ -552,8 +582,14 @@
   const ADDRESS = '860, rue Sauvé Est, Montréal';
 
   const el = id => document.getElementById(id);
-  const JOURS_LONG = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-  const fmtH = h => (h % 1 ? `${Math.floor(h)} h 30` : `${h} h`);
+  const JOURS_LONG = EN ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] : ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  // Heures : « 14 h 30 » en français, « 2:30 p.m. » en anglais
+  const enH = min => { const h = Math.floor(min / 60), m = min % 60, h12 = h % 12 || 12; return `${h12}${m ? ':' + String(m).padStart(2,'0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const fmtH = h => EN ? enH(Math.round(h * 60)) : (h % 1 ? `${Math.floor(h)} h 30` : `${h} h`);
+  const svcName = s => EN ? s.en : s.name;
+  const money = n => EN ? `$${n}` : `${n} $`;
+  const svcByName = n => SERVICES.find(s => s.name === n);
+  const svcLabel = n => { const s = svcByName(n); return s ? svcName(s) : n; };   // nom enregistré (français) -> nom affiché
 
   // Navigation
   const nav = el('nav');
@@ -568,9 +604,9 @@
       ${s.combo ? '<span class="ribbon">COMBO</span>' : ''}
       <span class="num">0${i + 1}</span>
       <div class="icon">${s.icon}</div>
-      <h3>${s.name}</h3>
-      <p>${s.desc}</p>
-      <div class="price"><b>${s.price} $</b><small>${s.dur} min</small></div>
+      <h3>${svcName(s)}</h3>
+      <p>${EN ? s.descEn : s.desc}</p>
+      <div class="price"><b>${money(s.price)}</b><small>${s.dur} min</small></div>
     </div>`).join('');
   document.querySelectorAll('.service').forEach(card => card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
@@ -588,18 +624,19 @@
   el('hours').innerHTML = groups.map(g => {
     const s = schedule[g.days[0]], cls = g.days.includes(today) ? ' class="today"' : '';
     const label = g.days.length > 1 ? `${JOURS_LONG[g.days[0]]} – ${JOURS_LONG[g.days[g.days.length - 1]]}` : JOURS_LONG[g.days[0]];
-    return `<span${cls}>${label}</span><span${cls}>${s ? `${fmtH(s[0])} – ${fmtH(s[1])}` : 'Fermé'}</span>`;
+    return `<span${cls}>${label}</span><span${cls}>${s ? `${fmtH(s[0])} – ${fmtH(s[1])}` : T('Fermé', 'Closed')}</span>`;
   }).join('');
   const hoursText = groups.map(g => {
     const s = schedule[g.days[0]];
-    const label = g.days.length > 1 ? `du ${JOURS_LONG[g.days[0]].toLowerCase()} au ${JOURS_LONG[g.days[g.days.length - 1]].toLowerCase()}` : `le ${JOURS_LONG[g.days[0]].toLowerCase()}`;
-    return s ? `${label} ${fmtH(s[0])} – ${fmtH(s[1])}` : `fermé ${label}`;
+    const label = EN ? (g.days.length > 1 ? `${JOURS_LONG[g.days[0]]} to ${JOURS_LONG[g.days[g.days.length - 1]]}` : JOURS_LONG[g.days[0]])
+      : g.days.length > 1 ? `du ${JOURS_LONG[g.days[0]].toLowerCase()} au ${JOURS_LONG[g.days[g.days.length - 1]].toLowerCase()}` : `le ${JOURS_LONG[g.days[0]].toLowerCase()}`;
+    return s ? `${label} ${fmtH(s[0])} – ${fmtH(s[1])}` : T(`fermé ${label}`, `closed ${label}`);
   }).join(', ');
 
   // Statut ouvert / fermé
   const now = new Date(), hNow = now.getHours() + now.getMinutes() / 60, sNow = schedule[today];
   el('open-status').textContent = sNow && hNow >= sNow[0] && hNow < sNow[1]
-    ? `Ouvert maintenant · jusqu'à ${fmtH(sNow[1])}` : 'Fermé pour le moment · réserve en ligne';
+    ? T(`Ouvert maintenant · jusqu'à ${fmtH(sNow[1])}`, `Open now · until ${fmtH(sNow[1])}`) : T('Fermé pour le moment · réserve en ligne', 'Closed right now · book online');
   el('year').textContent = now.getFullYear();
 
   // Apparition au défilement
@@ -615,17 +652,17 @@
   const STEP = 15;          // les heures avancent de 15 en 15 minutes
   const DAYS_AHEAD = 21;
   const RETURN_WEEKS = 3;   // rappel de retour après la coupe
-  const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const JOURS = EN ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const hhmm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
   const toMin = t => Number(t.slice(0,2)) * 60 + Number(t.slice(3));
   // Heures à la québécoise : 10 h, 14 h 30
-  const qcTime = t => { const h = Number(t.slice(0,2)), m = t.slice(3); return m === '00' ? `${h} h` : `${h} h ${m}`; };
-  const longDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'long', day:'numeric', month:'long' });
-  const shortDay = date => new Date(date + 'T00:00').toLocaleDateString('fr-CA', { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '');
+  const qcTime = t => { if (EN) return enH(toMin(t)); const h = Number(t.slice(0,2)), m = t.slice(3); return m === '00' ? `${h} h` : `${h} h ${m}`; };
+  const longDay = date => new Date(date + 'T00:00').toLocaleDateString(T('fr-CA', 'en-CA'), { weekday:'long', day:'numeric', month:'long' });
+  const shortDay = date => new Date(date + 'T00:00').toLocaleDateString(T('fr-CA', 'en-CA'), { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '');
   const dayWord = date => {
     const diff = Math.round((new Date(date + 'T00:00') - new Date(ymd(new Date()) + 'T00:00')) / 864e5);
-    return diff === 0 ? "aujourd'hui" : diff === 1 ? 'demain' : shortDay(date);
+    return diff === 0 ? T("aujourd'hui", 'today') : diff === 1 ? T('demain', 'tomorrow') : shortDay(date);
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
@@ -658,7 +695,7 @@
 
   // 1. Services (prix + durée)
   el('svc-grid').innerHTML = SERVICES.map(s =>
-    `<button type="button" class="svc" data-svc="${s.id}"><b>${s.name}</b><small>${s.price} $ · ${s.dur} min</small></button>`).join('');
+    `<button type="button" class="svc" data-svc="${s.id}"><b>${svcName(s)}</b><small>${money(s.price)} · ${s.dur} min</small></button>`).join('');
   el('svc-grid').onclick = e => {
     const b = e.target.closest('.svc'); if (!b) return;
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x === b));
@@ -686,7 +723,7 @@
 
   // 3. Jour et heure
   el('days').innerHTML = dates.map((d, i) =>
-    `<button type="button" class="day" data-date="${d}"><small>${i === 0 ? 'Auj.' : i === 1 ? 'Dem.' : JOURS[new Date(d + 'T00:00').getDay()]}</small><b>${new Date(d + 'T00:00').getDate()}</b></button>`).join('');
+    `<button type="button" class="day" data-date="${d}"><small>${i === 0 ? T('Auj.', 'Today') : i === 1 ? T('Dem.', 'Tmrw') : JOURS[new Date(d + 'T00:00').getDay()]}</small><b>${new Date(d + 'T00:00').getDate()}</b></button>`).join('');
   el('days').onclick = e => {
     const b = e.target.closest('.day'); if (!b || b.disabled) return;
     document.querySelectorAll('.day').forEach(x => x.classList.toggle('on', x === b));
@@ -708,9 +745,9 @@
   function renderSlots(){
     const box = el('slots'), wl = el('waitlist');
     renderSummary();
-    if (!sel.service) { box.innerHTML = '<span class="hint">Choisis d\'abord ton service.</span>'; wl.innerHTML = ''; return; }
-    if (!sel.date) { box.innerHTML = '<span class="hint">Choisis un jour.</span>'; wl.innerHTML = ''; return; }
-    if (!loaded) { box.innerHTML = '<span class="hint">Chargement des disponibilités…</span>'; return; }
+    if (!sel.service) { box.innerHTML = `<span class="hint">${T("Choisis d'abord ton service.", 'Pick your service first.')}</span>`; wl.innerHTML = ''; return; }
+    if (!sel.date) { box.innerHTML = `<span class="hint">${T('Choisis un jour.', 'Pick a day.')}</span>`; wl.innerHTML = ''; return; }
+    if (!loaded) { box.innerHTML = `<span class="hint">${T('Chargement des disponibilités…', 'Loading availability…')}</span>`; return; }
     const d = new Date(sel.date + 'T00:00'), [open, close] = schedule[d.getDay()];
     const team = workingOn(d.getDay()), dur = sel.service.dur;
     const nowMin = sel.date === ymd(new Date()) ? new Date().getHours() * 60 + new Date().getMinutes() + 30 : -1;
@@ -725,14 +762,14 @@
       if (sel.time === t && !free && !submitting) sel.time = null;
       if (free) anyFree = true;
       if (m % 30 && !(free && team.some(b => busyOf(b.id).has(hhmm(m - STEP))))) continue;
-      const g = m < 720 ? 'Matin' : m < 1020 ? 'Après-midi' : 'Soir';
+      const g = m < 720 ? 'Matin' : m < 1020 ? 'Après-midi' : 'Soir';   // clé; libellé traduit à l'affichage
       groups[g].push(taken
-        ? `<button type="button" class="slot taken" disabled aria-label="${label}, déjà pris"><span>${label}</span><small>Pris</small></button>`
-        : `<button type="button" class="slot${sel.time === t ? ' on' : ''}" data-t="${t}" ${free ? '' : 'disabled title="Pas assez de temps avant le prochain rendez-vous"'}>${label}</button>`);
+        ? `<button type="button" class="slot taken" disabled aria-label="${label}, ${T('déjà pris', 'taken')}"><span>${label}</span><small>${T('Pris', 'Taken')}</small></button>`
+        : `<button type="button" class="slot${sel.time === t ? ' on' : ''}" data-t="${t}" ${free ? '' : `disabled title="${T('Pas assez de temps avant le prochain rendez-vous', 'Not enough time before the next appointment')}"`}>${label}</button>`);
     }
     box.innerHTML = anyFree
-      ? Object.entries(groups).filter(([, a]) => a.length).map(([g, a]) => `<div class="slot-group"><h4>${g}</h4><div class="slots">${a.join('')}</div></div>`).join('')
-      : `<span class="hint">Plus de place ${dayWord(sel.date)} pour ce service.</span>`;
+      ? Object.entries(groups).filter(([, a]) => a.length).map(([g, a]) => `<div class="slot-group"><h4>${EN ? { 'Matin':'Morning', 'Après-midi':'Afternoon', 'Soir':'Evening' }[g] : g}</h4><div class="slots">${a.join('')}</div></div>`).join('')
+      : `<span class="hint">${T(`Plus de place ${dayWord(sel.date)} pour ce service.`, `No more spots ${dayWord(sel.date)} for this service.`)}</span>`;
     renderWaitlist(!anyFree);
     renderSummary();
   }
@@ -743,9 +780,9 @@
   function renderSummary(){
     const s = el('summary');
     if (!sel.service || !sel.date || !sel.time) { s.hidden = true; return; }
-    const bName = sel.barber === 'any' ? 'le premier barbier disponible' : BARBERS.find(b => b.id === sel.barber).name;
+    const bName = sel.barber === 'any' ? T('le premier barbier disponible', 'the first available barber') : BARBERS.find(b => b.id === sel.barber).name;
     s.hidden = false;
-    s.innerHTML = `<b>${sel.service.name}</b> · ${sel.service.price} $ · ${sel.service.dur} min<br>${longDay(sel.date)} à <b>${qcTime(sel.time)}</b> avec ${esc(bName)}${moving ? '<br><small>Ton ancien rendez-vous sera libéré quand tu confirmes.</small>' : ''}`;
+    s.innerHTML = `<b>${svcName(sel.service)}</b> · ${money(sel.service.price)} · ${sel.service.dur} min<br>${longDay(sel.date)} ${T('à', 'at')} <b>${qcTime(sel.time)}</b> ${T('avec', 'with')} ${esc(bName)}${moving ? `<br><small>${T('Ton ancien rendez-vous sera libéré quand tu confirmes.', 'Your old appointment will be released when you confirm.')}</small>` : ''}`;
   }
 
   // Liste d'attente : « Préviens-moi si une place se libère »
@@ -812,12 +849,12 @@
     el('r-name').classList.toggle('err', !name);
     el('r-phone').classList.toggle('err', phone.replace(/\D/g, '').length < 10);
     let msg = '';
-    if (!sel.service) msg = 'Choisis un service.';
-    else if (!sel.date) msg = 'Choisis un jour.';
-    else if (!sel.time) msg = 'Choisis une heure.';
-    else if (!name || phone.replace(/\D/g, '').length < 10) msg = 'Entre ton nom et un numéro de cellulaire valide.';
+    if (!sel.service) msg = T('Choisis un service.', 'Pick a service.');
+    else if (!sel.date) msg = T('Choisis un jour.', 'Pick a day.');
+    else if (!sel.time) msg = T('Choisis une heure.', 'Pick a time.');
+    else if (!name || phone.replace(/\D/g, '').length < 10) msg = T('Entre ton nom et un numéro de cellulaire valide.', 'Enter your name and a valid cell number.');
     if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
-    const btn = el('book-btn'); btn.disabled = true; btn.textContent = 'Réservation en cours…';
+    const btn = el('book-btn'); btn.disabled = true; btn.textContent = T('Réservation en cours…', 'Booking…');
     submitting = true;
     try {
       const resa = await makeBooking({ service: sel.service, date: sel.date, time: sel.time, barber: sel.barber, name, phone, sms: SMS_ACTIF && el('r-sms').checked });
@@ -827,11 +864,11 @@
     } catch (ex) {
       console.error(ex);
       err.textContent = ex.code === 'permission-denied'
-        ? 'Oups, ce créneau vient d\'être pris par quelqu\'un d\'autre. Choisis une autre heure.'
-        : 'La réservation n\'a pas pu être envoyée. Vérifie ta connexion et réessaie.';
+        ? T("Oups, ce créneau vient d'être pris par quelqu'un d'autre. Choisis une autre heure.", 'Oops, someone just took this spot. Please pick another time.')
+        : T("La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.", "The booking couldn't be sent. Check your connection and try again.");
       err.style.display = 'block'; sel.time = null;
     } finally {
-      submitting = false; btn.disabled = false; btn.textContent = 'Confirmer la réservation'; renderSlots();
+      submitting = false; btn.disabled = false; btn.textContent = T('Confirmer la réservation', 'Confirm booking'); renderSlots();
     }
   };
 
@@ -840,19 +877,20 @@
   const calStamp = (date, min) => date.replace(/-/g, '') + 'T' + hhmm(min).replace(':', '') + '00';
   function showConfirm(r, existing){
     current = r;
-    document.querySelector('#confirm h3').textContent = existing ? 'Ton rendez-vous' : "C'est réservé !";
+    document.querySelector('#confirm h3').textContent = existing ? T('Ton rendez-vous', 'Your appointment') : T("C'est réservé !", "You're booked!");
     el('c-ok').hidden = false; el('followups-wrap').open = false;
-    el('followups-wrap').hidden = !SMS_ACTIF; el('followups-sum').textContent = 'Voir les textos que tu vas recevoir';
+    el('followups-wrap').hidden = !SMS_ACTIF; el('followups-sum').textContent = T('Voir les textos que tu vas recevoir', "See the texts you'll receive");
     el('c-ref').textContent = '#' + r.ref;
-    el('c-text').textContent = `${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. On t'attend, ${r.name} !`;
-    const start = toMin(r.time), title = `${r.service} · ${SALON.name}`;
+    el('c-text').textContent = T(`${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. On t'attend, ${r.name} !`,
+      `${svcLabel(r.service)} with ${r.barberName}, ${longDay(r.date)} at ${qcTime(r.time)}. See you soon, ${r.name}!`);
+    const start = toMin(r.time), title = `${svcLabel(r.service)} · ${SALON.name}`;
     el('c-gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
       '&dates=' + calStamp(r.date, start) + '/' + calStamp(r.date, start + r.duration) + '&ctz=America/Toronto&location=' + encodeURIComponent(SALON.address) +
-      '&details=' + encodeURIComponent(`Avec ${r.barberName} · Réservation #${r.ref}`);
+      '&details=' + encodeURIComponent(T(`Avec ${r.barberName} · Réservation #${r.ref}`, `With ${r.barberName} · Booking #${r.ref}`));
     const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Givrik//HDCUTS//FR','BEGIN:VEVENT','UID:' + r.ref + '@hdcuts.givrik.com',
       'DTSTART;TZID=America/Toronto:' + calStamp(r.date, start), 'DTEND;TZID=America/Toronto:' + calStamp(r.date, start + r.duration),
-      'SUMMARY:' + title, 'LOCATION:' + SALON.address.replace(/,/g, '\\,'), 'DESCRIPTION:Avec ' + r.barberName + ' · #' + r.ref,
-      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Rappel','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      'SUMMARY:' + title, 'LOCATION:' + SALON.address.replace(/,/g, '\\,'), 'DESCRIPTION:' + T('Avec ', 'With ') + r.barberName + ' · #' + r.ref,
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:' + T('Rappel', 'Reminder'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     el('c-ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     el('manage').hidden = true;
     renderFollowups(r);
@@ -879,9 +917,10 @@
     if (quiet) return;
     const waiting = store.get('hd-waitlist', []).filter(w => w.date === r.date);
     el('manage').hidden = true;
-    el('c-text').textContent = `Ton rendez-vous du ${longDay(r.date)} à ${qcTime(r.time)} est annulé. Merci de nous avoir prévenus !`;
+    el('c-text').textContent = T(`Ton rendez-vous du ${longDay(r.date)} à ${qcTime(r.time)} est annulé. Merci de nous avoir prévenus !`,
+      `Your appointment on ${longDay(r.date)} at ${qcTime(r.time)} is cancelled. Thanks for letting us know!`);
     el('c-ref').textContent = '#' + r.ref;
-    document.querySelector('#confirm h3').textContent = 'Rendez-vous annulé';
+    document.querySelector('#confirm h3').textContent = T('Rendez-vous annulé', 'Appointment cancelled');
     el('c-ok').hidden = true; renderMine();
     el('followups-wrap').hidden = !SMS_ACTIF; el('followups-sum').textContent = 'Ce qui se passe ensuite'; el('followups-wrap').open = true;
     el('followups').innerHTML = `
@@ -894,7 +933,7 @@
     if (!current) return;
     moving = current;
     el('confirm').style.display = 'none'; el('form').style.display = 'grid';
-    const s = SERVICES.find(x => x.name === current.service);
+    const s = svcByName(current.service);
     document.querySelectorAll('.svc').forEach(x => x.classList.toggle('on', x.dataset.svc === s.id));
     sel.service = s; sel.barber = current.barber; sel.time = null;
     el('r-name').value = current.name; el('r-phone').value = current.phone;
@@ -912,9 +951,9 @@
     const mine = store.get('hd-mine', []).filter(r => r.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!mine.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
-    box.innerHTML = `<h4>✓ ${mine.length > 1 ? 'Tes rendez-vous confirmés' : 'Ton rendez-vous est confirmé'}</h4>` +
-      mine.map(r => `<div class="rdv"><div><b>${esc(r.service)} avec ${esc(r.barberName)}</b><small>${longDay(r.date)} à ${qcTime(r.time)} · #${esc(r.ref)}</small><small>Au nom de ${esc(r.name)}</small><div class="verify" hidden><input inputmode="numeric" maxlength="4" placeholder="4 derniers chiffres"><button type="button" class="btn sm" data-ok="${esc(r.ref)}">OK</button></div></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">Gérer</button></div>`).join('') +
-      `<p class="sms-note">Une question ? Écris ou appelle YaniQ au <span style="white-space:nowrap">${SALON.phone}</span>.</p>`;
+    box.innerHTML = `<h4>✓ ${mine.length > 1 ? T('Tes rendez-vous confirmés', 'Your confirmed appointments') : T('Ton rendez-vous est confirmé', 'Your appointment is confirmed')}</h4>` +
+      mine.map(r => `<div class="rdv"><div><b>${esc(svcLabel(r.service))} ${T('avec', 'with')} ${esc(r.barberName)}</b><small>${longDay(r.date)} ${T('à', 'at')} ${qcTime(r.time)} · #${esc(r.ref)}</small><small>${T('Au nom de', 'Name:')} ${esc(r.name)}</small><div class="verify" hidden><input inputmode="numeric" maxlength="4" placeholder="${T('4 derniers chiffres', 'Last 4 digits')}"><button type="button" class="btn sm" data-ok="${esc(r.ref)}">OK</button></div></div><button type="button" class="btn sm ghost" data-ref="${esc(r.ref)}">${T('Gérer', 'Manage')}</button></div>`).join('') +
+      `<p class="sms-note">${T('Une question ? Écris ou appelle YaniQ au', 'Questions? Text or call YaniQ at')} <span style="white-space:nowrap">${SALON.phone}</span>.</p>`;
   }
   // Gérer : on demande les 4 derniers chiffres du cellulaire (appareil partagé, famille, etc.)
   el('my-rdv').onclick = e => {
@@ -923,7 +962,7 @@
     const ok = e.target.closest('[data-ok]'); if (!ok) return;
     const r = store.get('hd-mine', []).find(x => x.ref === ok.dataset.ok), inp = ok.previousElementSibling;
     if (r && inp.value.replace(/\D/g, '') === r.phone.replace(/\D/g, '').slice(-4)) { showConfirm(r, true); el('manage').hidden = false; }
-    else { inp.classList.add('err'); inp.value = ''; inp.placeholder = 'Numéro incorrect'; }
+    else { inp.classList.add('err'); inp.value = ''; inp.placeholder = T('Numéro incorrect', 'Wrong number'); }
   };
   el('my-rdv').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.verify input')) { e.preventDefault(); e.target.nextElementSibling.click(); } });
   renderMine();
@@ -941,7 +980,7 @@
 
   // Carte : chargée seulement au clic (pas de témoins Google avant)
   el('map-load').onclick = () => {
-    el('map-load').outerHTML = '<iframe title="Carte : HDCUTS, 860 rue Sauvé Est" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=860+rue+Sauv%C3%A9+Est,+Montr%C3%A9al,+QC&output=embed"></iframe>';
+    el('map-load').outerHTML = `<iframe title="${T('Carte', 'Map')} : HDCUTS, 860 rue Sauvé Est" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=860+rue+Sauv%C3%A9+Est,+Montr%C3%A9al,+QC&output=embed&hl=${window.LANG}"></iframe>`;
   };
 
   // ---------- CHATBOT : répond aux questions ET réserve ----------
@@ -950,7 +989,17 @@
   const chatState = { step: null, want: {}, service: null, pick: null, name: '', phone: '', waitingData: false };
 
   const svcPrice = id => SERVICES.find(s => s.id === id).price;
-  const answers = [
+  const answers = EN ? [
+    { keys: ['hour','open','close','when','schedule'], text: `Hours: ${hoursText}. I can find you a spot: type for example "Saturday morning".` },
+    { keys: ['price','cost','how much','rate','$'], text: SERVICES.map(s => `${s.en} $${s.price}`).join(', ') + '.' },
+    { keys: ['address','where','located','metro','subway','parking'], text: `We're at ${ADDRESS}. The map and directions are in the Booking section.` },
+    { keys: ['design','pattern','line'], text: "Yes, YaniQ does line-ups and custom designs. You can show a photo of what you want at your appointment." },
+    { keys: ['beard'], text: `Beard trim $${svcPrice('barbe')}, or the YaniQ Signature combo (fade, beard and facial care) for $${svcPrice('combo')}.` },
+    { keys: ['insta','tiktok','snap','photo','work'], text: "The latest cuts are on Instagram @hdcuts4life and TikTok @yaniqhdcuts4life 🔥" },
+    { keys: ['cancel','reschedule','move my','late','change my'], text: "To cancel or reschedule, use the \"Cancel or reschedule\" button after booking, or \"Manage\" in the Booking section. Please let us know at least 24 hours ahead!" },
+    { keys: ['thank'], text: "My pleasure! See you soon at HDCUTS ✂️" },
+    { keys: ['hello','hi ','hey','yo','sup'], text: "Hey! I can find you a spot: type for example \"tomorrow after 5 pm\" 😊" }
+  ] : [
     { keys: ['horaire','heure d','heures','ouvert','ferm','quand'], text: `Horaires : ${hoursText}. Je peux te trouver une place : écris par exemple « samedi matin ».` },
     { keys: ['prix','combien','tarif','coût','cout','$'], text: SERVICES.map(s => `${s.name} ${s.price} $`).join(', ') + '.' },
     { keys: ['adresse','où','ou est','situé','metro','métro','parking','stationnement'], text: `C'est au ${ADDRESS}. La carte et l'itinéraire sont dans la section Réservation.` },
@@ -987,29 +1036,35 @@
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   function parseWant(q){
     const t = ' ' + norm(q) + ' ', w = {};
-    const offs = { "aujourd": 0, "apres-demain": 2, "apres demain": 2 };
-    for (const k in offs) if (t.includes(k)) w.dayOffset = offs[k];
-    if (w.dayOffset === undefined && /\bdemain\b/.test(t)) w.dayOffset = 1;
-    const wd = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(d => t.includes(d));
+    // Jour
+    if (/aujourd|\btoday\b|\btonight\b/.test(t)) w.dayOffset = 0;
+    if (/apres[- ]demain|day after tomorrow/.test(t)) w.dayOffset = 2;
+    else if (/\bdemain\b|\btomorrow\b/.test(t)) w.dayOffset = 1;
+    let wd = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(d => t.includes(d));
+    if (wd < 0) wd = [/\bsun(day)?\b/,/\bmon(day)?\b/,/\btue(s|sday)?\b/,/\bwed(nesday)?\b/,/\bthu(rs|rsday)?\b/,/\bfri(day)?\b/,/\bsat(urday)?\b/].findIndex(r => r.test(t));
     if (wd >= 0 && w.dayOffset === undefined) w.weekday = wd;
+    // Heure : « 17 h », « 5 pm », « 5:30 p.m. » ; sans am/pm, 1 à 8 = après-midi (le salon ouvre à 9 h)
+    const hr = (h, mm, ap) => { h = Number(h); if (/p/.test(ap || '') && h < 12) h += 12; else if (/a/.test(ap || '') && h === 12) h = 0; else if (!ap && h >= 1 && h <= 8) h += 12; return h * 60 + Number(mm || 0); };
+    const H = String.raw`(\d{1,2})(?: ?h ?|:)?(\d{2})? ?(a\.?m\.?|p\.?m\.?)?`;
     let m;
-    if ((m = t.match(/apres (\d{1,2}) ?h?/))) w.from = Number(m[1]) * 60;
-    if ((m = t.match(/avant (\d{1,2}) ?h?/))) w.to = Number(m[1]) * 60;
-    if ((m = t.match(/(?:vers|a) (\d{1,2}) ?h ?(\d{2})?/))) { const c = Number(m[1]) * 60 + Number(m[2] || 0); w.from = c - 60; w.to = c + 60; }
-    if (t.includes('apres-midi') || t.includes('aprem')) { w.from = 720; w.to = 1020; }
-    else if (t.includes('matin')) { w.to = 720; }
-    else if (t.includes('midi')) { w.from = 690; w.to = 810; }
-    if (t.includes('soir')) w.from = Math.max(w.from || 0, 1020);
+    if ((m = t.match(new RegExp('(?:apres|after) ' + H)))) w.from = hr(m[1], m[2], m[3]);
+    if ((m = t.match(new RegExp('(?:avant|before) ' + H)))) w.to = hr(m[1], m[2], m[3]);
+    if ((m = t.match(new RegExp('(?:vers|a|around|at) ' + H + '(?![\\d])')))) { const c = hr(m[1], m[2], m[3]); w.from = c - 60; w.to = c + 60; }
+    if (/apres-midi|aprem|afternoon/.test(t)) { w.from = 720; w.to = 1020; }
+    else if (/matin|morning/.test(t)) { w.to = 720; }
+    else if (/\bmidi\b|\bnoon\b|lunch/.test(t)) { w.from = 690; w.to = 810; }
+    if (/soir|evening|tonight|after work/.test(t)) w.from = Math.max(w.from || 0, 1020);
     const b = BARBERS.find(b => new RegExp('\\b' + b.id + '\\b').test(t)); if (b) w.barber = b.id;
-    if (/teinture|coloration|couleur|colorer|teindre/.test(t)) w.service = 'couleur';
-    else if (/signature|soin|visage|combo|forfait|(fade|degrade).{0,8}barbe|coupe et barbe|coupe \+ barbe/.test(t)) w.service = 'combo';
+    // Service
+    if (/teinture|coloration|couleur|colorer|teindre|\bdye\b|colou?r/.test(t)) w.service = 'couleur';
+    else if (/signature|soin|visage|facial|combo|forfait|(fade|degrade).{0,8}(barbe|beard)|coupe et barbe|coupe \+ barbe|cut and beard/.test(t)) w.service = 'combo';
     else if (/fade|degrade|taper/.test(t)) w.service = 'degrade';
-    else if (/design|contour|ligne/.test(t)) w.service = 'design';
-    else if (/barbe/.test(t)) w.service = 'barbe';
-    else if (/coupe|classique/.test(t)) w.service = 'classique';
+    else if (/design|contour|ligne|line ?up|edge ?up/.test(t)) w.service = 'design';
+    else if (/barbe|beard/.test(t)) w.service = 'barbe';
+    else if (/coupe|classique|haircut|\bcut\b|classic/.test(t)) w.service = 'classique';
     return w;
   }
-  const wantsBooking = q => /reserv|rendez|rdv|place|dispo|libre|booker|book|prendre/.test(norm(q)) ||
+  const wantsBooking = q => /reserv|rendez|rdv|place|dispo|libre|booker|book|prendre|appointment|appt|slot|spot|available/.test(norm(q)) ||
     Object.keys(parseWant(q)).some(k => ['dayOffset','weekday','from','to'].includes(k));
 
   function startBooking(q){
@@ -1017,11 +1072,11 @@
     chatState.service = chatState.want.service ? SERVICES.find(s => s.id === chatState.want.service) : null;
     if (!chatState.service) {
       chatState.step = 'service';
-      botSay("Avec plaisir ! C'est pour quel service ?", SERVICES.map(s => ({ label: `${s.name} · ${s.price} $`, fn: () => { chatState.service = s; proposeSlots(); } })));
+      botSay(T("Avec plaisir ! C'est pour quel service ?", 'Sure! Which service is it for?'), SERVICES.map(s => ({ label: `${svcName(s)} · ${money(s.price)}`, fn: () => { chatState.service = s; proposeSlots(); } })));
     } else proposeSlots();
   }
   function proposeSlots(){
-    if (!loaded) { chatState.waitingData = true; botSay('Je regarde les disponibilités…'); return; }
+    if (!loaded) { chatState.waitingData = true; botSay(T('Je regarde les disponibilités…', 'Checking availability…')); return; }
     const w = chatState.want, svc = chatState.service;
     const fits = s => { const m = toMin(s.time); return (w.from === undefined || m >= w.from) && (w.to === undefined || m <= w.to); };
     const collect = list => {
@@ -1038,70 +1093,73 @@
     let asked = null;
     if (w.dayOffset !== undefined) { const d = new Date(); d.setDate(d.getDate() + w.dayOffset); asked = ymd(d); }
     else if (w.weekday !== undefined) asked = dates.find(d => new Date(d + 'T00:00').getDay() === w.weekday);
-    let found = asked ? collect([asked]) : collect(dates), intro = `Voici ce que j'ai pour : ${svc.name} (${svc.price} $)`;
+    let found = asked ? collect([asked]) : collect(dates), intro = T(`Voici ce que j'ai pour : ${svc.name} (${svc.price} $)`, `Here's what I have for: ${svc.en} ($${svc.price})`);
     if (asked && !found.length) {
       const wd = new Date(asked + 'T00:00').getDay();
-      const why = !opensOn(wd) ? `${dayWord(asked)}, on est fermés` :
-        (w.barber && !teamFor(wd, w.barber).length) ? `${BARBERS.find(b => b.id === w.barber).name} ne travaille pas ${dayWord(asked)}` :
-        `c'est complet ${dayWord(asked)} à ce moment-là`;
+      const why = !opensOn(wd) ? T(`${dayWord(asked)}, on est fermés`, `we're closed ${dayWord(asked)}`) :
+        (w.barber && !teamFor(wd, w.barber).length) ? T(`${BARBERS.find(b => b.id === w.barber).name} ne travaille pas ${dayWord(asked)}`, `${BARBERS.find(b => b.id === w.barber).name} isn't working ${dayWord(asked)}`) :
+        T(`c'est complet ${dayWord(asked)} à ce moment-là`, `${dayWord(asked)} is fully booked at that time`);
       found = collect(dates.filter(d => d > asked));
-      intro = `Désolé, ${why}. ${found.length ? 'Les prochaines places qui te conviendraient :' : ''}`;
+      intro = T(`Désolé, ${why}. ${found.length ? 'Les prochaines places qui te conviendraient :' : ''}`, `Sorry, ${why}. ${found.length ? 'The next spots that could work:' : ''}`);
     }
-    if (chatState.retry && found.length) intro = 'Voici d\'autres heures :';
+    if (chatState.retry && found.length) intro = T("Voici d'autres heures :", 'Here are other times:');
     chatState.retry = false;
     chatState.step = 'pick';
     if (!found.length) {
       const alt = nextFree(w.barber || 'any', svc.dur);
-      botSay(alt ? `${asked ? intro + ' ' : ''}Je n'ai rien à cette heure-là d'ici ${DAYS_AHEAD / 7} semaines. La prochaine place, c'est ${dayWord(alt.date)} à ${qcTime(alt.time)} avec ${alt.barber.name}. Je te la réserve ?`
-                 : `Désolé, c'est complet ces ${DAYS_AHEAD / 7} prochaines semaines. Tu peux t'inscrire sur la liste d'attente dans le formulaire de réservation.`,
-        alt ? [{ label: 'Oui, celle-là', fn: () => pickSlot(alt) }, { label: 'Autre moment', fn: askAgain }] : []);
+      botSay(alt ? (asked ? intro + ' ' : '') + T(`Je n'ai rien à cette heure-là d'ici ${DAYS_AHEAD / 7} semaines. La prochaine place, c'est ${dayWord(alt.date)} à ${qcTime(alt.time)} avec ${alt.barber.name}. Je te la réserve ?`,
+                     `I have nothing at that time in the next ${DAYS_AHEAD / 7} weeks. The next spot is ${dayWord(alt.date)} at ${qcTime(alt.time)} with ${alt.barber.name}. Want me to book it?`)
+                 : T(`Désolé, c'est complet ces ${DAYS_AHEAD / 7} prochaines semaines. Écris ou appelle YaniQ au ${PHONE}.`, `Sorry, we're fully booked for the next ${DAYS_AHEAD / 7} weeks. Text or call YaniQ at ${PHONE}.`),
+        alt ? [{ label: T('Oui, celle-là', 'Yes, that one'), fn: () => pickSlot(alt) }, { label: T('Autre moment', 'Another time'), fn: askAgain }] : []);
       return;
     }
     botSay(intro, found.map(s => ({ label: `${dayWord(s.date)} · ${qcTime(s.time)}`, fn: () => pickSlot(s) }))
-      .concat([{ label: 'Autre moment', fn: askAgain }]));
+      .concat([{ label: T('Autre moment', 'Another time'), fn: askAgain }]));
   }
-  function askAgain(){ chatState.step = 'when'; botSay('Pas de problème ! Dis-moi quand ça t\'arrange, par exemple « samedi matin » ou « jeudi après 18 h ».'); }
-  function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)} avec ${s.barber.name}. C'est à quel nom ?`); }
+  function askAgain(){ chatState.step = 'when'; botSay(T("Pas de problème ! Dis-moi quand ça t'arrange, par exemple « samedi matin » ou « jeudi après 18 h ».", 'No problem! Tell me when works for you, for example "Saturday morning" or "Thursday after 6 pm"')); }
+  function pickSlot(s){ chatState.pick = s; chatState.step = 'name'; botSay(T(`Parfait : ${longDay(s.date)} à ${qcTime(s.time)} avec ${s.barber.name}. C'est à quel nom ?`, `Perfect: ${longDay(s.date)} at ${qcTime(s.time)} with ${s.barber.name}. What name should I put it under?`)); }
   async function finishBooking(sms){
     chatState.step = null;
     try {
       const r = await makeBooking({ service: chatState.service, date: chatState.pick.date, time: chatState.pick.time, barber: chatState.pick.barber.id, name: chatState.name, phone: chatState.phone, sms });
-      botSay(`C'est réservé ✂️ ${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. Numéro : #${r.ref}. ${sms ? 'Tu recevras un texto de rappel la veille.' : ''} Tu le retrouves aussi dans la section Réservation, sous « Ton rendez-vous ». À bientôt, ${r.name} !`);
+      botSay(T(`C'est réservé ✂️ ${r.service} avec ${r.barberName}, ${longDay(r.date)} à ${qcTime(r.time)}. Numéro : #${r.ref}. ${sms ? 'Tu recevras un texto de rappel la veille.' : ''} Tu le retrouves aussi dans la section Réservation, sous « Ton rendez-vous ». À bientôt, ${r.name} !`,
+               `You're booked ✂️ ${svcLabel(r.service)} with ${r.barberName}, ${longDay(r.date)} at ${qcTime(r.time)}. Number: #${r.ref}. ${sms ? "You'll get a reminder text the day before." : ''} You'll also find it in the Booking section, under "Your appointment". See you soon, ${r.name}!`));
     } catch (ex) {
-      botSay(ex.code === 'permission-denied' ? "Oups, quelqu'un vient de prendre cette place. Je te propose d'autres heures :" : "La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.");
+      botSay(ex.code === 'permission-denied' ? T("Oups, quelqu'un vient de prendre cette place. Je te propose d'autres heures :", 'Oops, someone just took that spot. Here are other times:') : T("La réservation n'a pas pu être envoyée. Vérifie ta connexion et réessaie.", "The booking couldn't be sent. Check your connection and try again."));
       if (ex.code === 'permission-denied') { chatState.retry = true; setTimeout(proposeSlots, 1200); }
     }
   }
 
   function reply(q){
     const st = chatState.step;
-    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (au cas où YaniQ doit te joindre)`); return; }
+    if (st === 'name') { chatState.name = q.trim().slice(0, 60); chatState.step = 'phone'; botSay(T(`Merci ${chatState.name} ! Ton numéro de cellulaire ? (au cas où YaniQ doit te joindre)`, `Thanks ${chatState.name}! Your cell number? (in case YaniQ needs to reach you)`)); return; }
     if (st === 'phone') {
       const d = q.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-      if (d.length !== 10) { botSay('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.'); return; }
+      if (d.length !== 10) { botSay(T('Hmm, il me faut un numéro à 10 chiffres, par exemple 000 000-0000.', 'Hmm, I need a 10-digit number, for example 000 000-0000.')); return; }
       chatState.phone = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`;
       if (!SMS_ACTIF) { finishBooking(false); return; }
       chatState.step = 'sms';
-      botSay('Je t\'envoie un rappel par texto la veille ?', [{ label: 'Oui, merci', fn: () => finishBooking(true) }, { label: 'Non', fn: () => finishBooking(false) }]);
+      botSay(T("Je t'envoie un rappel par texto la veille ?", 'Want a reminder text the day before?'), [{ label: T('Oui, merci', 'Yes, please'), fn: () => finishBooking(true) }, { label: T('Non', 'No'), fn: () => finishBooking(false) }]);
       return;
     }
     if (st === 'when') { const w = parseWant(q); chatState.want = { ...w, barber: w.barber || chatState.want.barber }; proposeSlots(); return; }
     if (wantsBooking(q)) { startBooking(q); return; }
-    const lower = q.toLowerCase();
+    const lower = ' ' + q.toLowerCase() + ' ';
     const found = answers.find(a => a.keys.some(k => lower.includes(k)));
-    botSay(found ? found.text : `Bonne question ! Pour ça, écris ou appelle YaniQ au ${PHONE}. Sinon, je peux te trouver une place : écris par exemple « samedi matin ».`);
+    botSay(found ? found.text : T(`Bonne question ! Pour ça, écris ou appelle YaniQ au ${PHONE}. Sinon, je peux te trouver une place : écris par exemple « samedi matin ».`, `Good question! For that, text or call YaniQ at ${PHONE}. Or I can find you a spot: type for example "Saturday morning".`));
   }
   function send(text){ if (!text.trim()) return; add(text, 'user'); input.value = ''; reply(text); }
 
   el('chat-toggle').onclick = () => {
     chat.classList.toggle('open');
-    if (!started) { started = true; setTimeout(() => add("Salut 👋 Je suis l'assistant de HDCUTS. Je peux te réserver une place avec YaniQ : écris par exemple « demain après 17 h » ou « samedi matin ».", 'bot'), 300); }
+    if (!started) { started = true; setTimeout(() => add(T("Salut 👋 Je suis l'assistant de HDCUTS. Je peux te réserver une place avec YaniQ : écris par exemple « demain après 17 h » ou « samedi matin ».", 'Hey 👋 I\'m the HDCUTS assistant. I can book you a spot with YaniQ: type for example "tomorrow after 5 pm" or "Saturday morning".'), 'bot'), 300); }
     if (chat.classList.contains('open')) setTimeout(() => input.focus(), 350);
   };
   el('chat-close').onclick = () => chat.classList.remove('open');
   el('chat-send').onclick = () => send(input.value);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') send(input.value); });
-  document.querySelectorAll('#quick button').forEach(b => b.onclick = () => send(b.dataset.q));
+  const QUICK_EN = { 'horaires':'hours', 'prix':'prices', 'adresse':'address', 'réserver':'book' };
+  document.querySelectorAll('#quick button').forEach(b => b.onclick = () => send(EN ? QUICK_EN[b.dataset.q] : b.dataset.q));
 </script>
 
 <script type="module">
