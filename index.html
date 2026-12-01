@@ -57,7 +57,7 @@
   .brand .badge img{height:40px;display:block}
   .brand b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.03em;line-height:1}
   .brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-  .links{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
+  .links{display:flex;gap:28px;font-size:.9rem;color:var(--muted);margin:0 auto}
   .links a{position:relative;transition:color .3s}
   .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--red);transition:width .3s}
   .links a:hover{color:var(--text)}
@@ -66,7 +66,7 @@
   .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(227,32,47,.4);background:var(--red2)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .btn.ghost:hover{border-color:var(--blue2);box-shadow:none;background:transparent}
-  .lang{background:transparent;border:1px solid var(--line);color:var(--text);font:600 .78rem 'Inter',sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:50px;cursor:pointer;min-height:36px;transition:border-color .25s;margin-left:10px}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--text);font:600 .78rem 'Inter',sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:50px;cursor:pointer;min-height:36px;transition:border-color .25s;margin-left:-4px}
   .lang:hover{border-color:var(--red)}
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
 
@@ -317,7 +317,8 @@
     .links.open{display:flex}
     .links a{padding:16px 4%;border-top:1px solid var(--line)}
     nav .btn{display:none}
-    .burger{display:block}
+    .burger{display:block;margin-left:-8px}
+    .lang{margin-left:auto}
     .hero .container{grid-template-columns:1fr}
     .logo-card{width:min(240px,70%);order:-1;justify-self:start}
     .stripes{right:-260px;opacity:.5}
