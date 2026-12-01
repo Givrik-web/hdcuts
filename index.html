@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HDCUTS Barbershop — YaniQ Yahya · Montréal</title>
-<meta name="description" content="HDCUTS Barbershop par YaniQ Yahya, rue Sauvé à Montréal : coupes classiques, dégradés et taper, contours et designs, taille de barbe. Réserve en ligne.">
+<meta name="description" content="HDCUTS Barbershop par YaniQ Yahya, rue Sauvé à Montréal : coupes classiques, dégradés et taper, contours et designs, taille de barbe, coloration. Réserve en ligne.">
 <meta name="theme-color" content="#071233">
 <meta property="og:title" content="HDCUTS Barbershop — YaniQ Yahya · Montréal">
 <meta property="og:description" content="Coupes classiques, dégradés et taper, contours, designs et barbe. Réserve ta place en ligne, rue Sauvé à Montréal.">
@@ -538,14 +538,15 @@
      ========================================================= */
   const BARBER = { id:'yaniq', name:'YaniQ' };
   const SERVICES = [
-    { id:'classique', icon:'✂️', name:'Coupe classique',   desc:'Coupe à la tondeuse et aux ciseaux, finition propre.',        price:30, dur:40 },
-    { id:'degrade',   icon:'⚡', name:'Dégradé & taper',    desc:'Dégradé à blanc ou taper, transition nette et précise.',      price:35, dur:45 },
-    { id:'design',    icon:'🎯', name:'Contours & designs', desc:'Lignes, contours au rasoir et designs sur mesure.',          price:15, dur:20 },
-    { id:'barbe',     icon:'🧔', name:'Taille de barbe',    desc:'Taille, contours et ligne de barbe bien définie.',            price:20, dur:25 },
-    { id:'combo',     icon:'👑', name:'Dégradé + barbe',    desc:'Le combo complet : dégradé, contours et barbe.', combo:true, price:50, dur:70 }
+    { id:'classique', icon:'✂️', name:'Coupe classique',   desc:'Coupe à la tondeuse et aux ciseaux, finition propre.',        price:30, dur:30 },
+    { id:'degrade',   icon:'⚡', name:'Dégradé & taper',    desc:'Dégradé à blanc ou taper, transition nette et précise.',      price:35, dur:40 },
+    { id:'design',    icon:'🎯', name:'Contours & designs', desc:'Lignes, contours au rasoir et designs sur mesure.',          price:15, dur:15 },
+    { id:'barbe',     icon:'🧔', name:'Taille de barbe',    desc:'Taille, contours et ligne de barbe bien définie.',            price:20, dur:20 },
+    { id:'combo',     icon:'👑', name:'YaniQ Signature',    desc:'Le combo complet : dégradé, barbe et soins du visage.', combo:true, price:50, dur:70 },
+    { id:'couleur',   icon:'🎨', name:'Teinture / coloration', desc:'Coloration permanente, couleur au choix.',                 price:60, dur:60 }
   ];
   // 0 = dimanche … 6 = samedi ; null = fermé ; [ouverture, fermeture] en heures
-  const schedule = {0:null, 1:null, 2:[10,19], 3:[10,19], 4:[10,20], 5:[10,20], 6:[9,17]};
+  const schedule = {0:null, 1:null, 2:[9,21], 3:[9,21], 4:[9,21], 5:[9,21], 6:[9,21]};
   const PHONE = '438 308-0407';
   const SMS_ACTIF = false;   // textos (rappel, liste d'attente) : option à activer plus tard
   const ADDRESS = '860, rue Sauvé Est, Montréal';
@@ -954,7 +955,7 @@
     { keys: ['prix','combien','tarif','coût','cout','$'], text: SERVICES.map(s => `${s.name} ${s.price} $`).join(', ') + '.' },
     { keys: ['adresse','où','ou est','situé','metro','métro','parking','stationnement'], text: `C'est au ${ADDRESS}. La carte et l'itinéraire sont dans la section Réservation.` },
     { keys: ['design','motif','ligne','contour'], text: "Oui, YaniQ fait les contours et les designs sur mesure. Tu peux montrer une photo de ce que tu veux au rendez-vous." },
-    { keys: ['barbe'], text: `Taille de barbe ${svcPrice('barbe')} $, ou le combo dégradé + barbe à ${svcPrice('combo')} $.` },
+    { keys: ['barbe'], text: `Taille de barbe ${svcPrice('barbe')} $, ou le combo YaniQ Signature (dégradé, barbe et soins du visage) à ${svcPrice('combo')} $.` },
     { keys: ['insta','tiktok','snap','photo','travail'], text: "Les dernières coupes sont sur Instagram @hdcuts4life et TikTok @yaniqhdcuts4life 🔥" },
     { keys: ['annul','déplac','deplac','retard','changer mon'], text: "Pour annuler ou déplacer, utilise le bouton « Annuler ou déplacer » après ta réservation, ou « Gérer » dans la section Réservation. Merci de prévenir au moins 24 h d'avance !" },
     { keys: ['merci'], text: "Avec plaisir ! À bientôt chez HDCUTS ✂️" },
@@ -1000,7 +1001,8 @@
     else if (t.includes('midi')) { w.from = 690; w.to = 810; }
     if (t.includes('soir')) w.from = Math.max(w.from || 0, 1020);
     const b = BARBERS.find(b => new RegExp('\\b' + b.id + '\\b').test(t)); if (b) w.barber = b.id;
-    if (/combo|forfait|(fade|degrade).{0,8}barbe|coupe et barbe|coupe \+ barbe/.test(t)) w.service = 'combo';
+    if (/teinture|coloration|couleur|colorer|teindre/.test(t)) w.service = 'couleur';
+    else if (/signature|soin|visage|combo|forfait|(fade|degrade).{0,8}barbe|coupe et barbe|coupe \+ barbe/.test(t)) w.service = 'combo';
     else if (/fade|degrade|taper/.test(t)) w.service = 'degrade';
     else if (/design|contour|ligne/.test(t)) w.service = 'design';
     else if (/barbe/.test(t)) w.service = 'barbe';
@@ -1036,7 +1038,7 @@
     let asked = null;
     if (w.dayOffset !== undefined) { const d = new Date(); d.setDate(d.getDate() + w.dayOffset); asked = ymd(d); }
     else if (w.weekday !== undefined) asked = dates.find(d => new Date(d + 'T00:00').getDay() === w.weekday);
-    let found = asked ? collect([asked]) : collect(dates), intro = `Voici ce que j'ai pour un ${svc.name.toLowerCase()} (${svc.price} $) :`;
+    let found = asked ? collect([asked]) : collect(dates), intro = `Voici ce que j'ai pour : ${svc.name} (${svc.price} $)`;
     if (asked && !found.length) {
       const wd = new Date(asked + 'T00:00').getDay();
       const why = !opensOn(wd) ? `${dayWord(asked)}, on est fermés` :
